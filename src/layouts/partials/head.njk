@@ -9,16 +9,22 @@
     {%- set ogImageSize = ogImage | imageSize -%}
   {%- endif %}
   <title>{{ pageTitle }}</title>
+  {%- if hiddenFromSearch %}
+  <meta name="robots" content="noindex"/>
+  {%- else %}
   <link rel="canonical" href="{{ consts.site }}{{ page.url | replace(".html", "") }}"/>
   {%- if noindex %}
   <meta name="robots" content="noindex,follow"/>
+  {%- endif %}
   {%- endif %}
   <meta name="theme-color" content="#0a192f"/>
   <meta name="description" content="{{ pageDescription }}"/>
   <meta property="og:type" content="{{ ogType | default('website') }}"/>
   <meta property="og:site_name" content="Konstantine Datunishvili"/>
   <meta property="og:locale" content="en_US"/>
+  {%- if not hiddenFromSearch %}
   <meta property="og:url" content="{{ consts.site }}{{ page.url | replace(".html", "") }}"/>
+  {%- endif %}
   <meta property="og:title" content="{{ socialTitle }}"/>
   <meta property="og:description" content="{{ pageDescription }}"/>
   <meta property="og:image" content="{{ consts.site }}{{ ogImage }}"/>
