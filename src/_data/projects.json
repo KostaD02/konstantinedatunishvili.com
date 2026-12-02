@@ -1,5 +1,16 @@
 [
   {
+    "name": "FlipperLog",
+    "description": "Structured logs from Arduino, Pi and more, viewed live on Flipper Zero",
+    "year": 2026,
+    "made_at": null,
+    "url": {
+      "github": "https://github.com/KostaD02/FlipperLog"
+    },
+    "stacks": ["C", "Flipper Zero", "Arduino"],
+    "show_in_noteworthy_projects": true
+  },
+  {
     "name": "QuickInspect",
     "description": "Alt + hover element inspector for Chrome, no DevTools needed",
     "year": 2026,
@@ -20,7 +31,7 @@
       "github": "https://github.com/kostaD02/ci"
     },
     "stacks": ["GitHub Actions", "CI/CD"],
-    "show_in_noteworthy_projects": true
+    "show_in_noteworthy_projects": false
   },
   {
     "name": "Biolume",
@@ -129,7 +140,7 @@
   },
   {
     "name": "Iswavle",
-    "description": null,
+    "description": "Open-source platform for learning web development in Georgian",
     "year": 2024,
     "made_at": "Educata",
     "url": {
@@ -163,7 +174,7 @@
   },
   {
     "name": "eToro",
-    "description": null,
+    "description": "A financial intelligence platform serving millions of users in 75 countries",
     "year": 2024,
     "made_at": "eToro",
     "url": {
@@ -187,7 +198,7 @@
   },
   {
     "name": "Color utils",
-    "description": null,
+    "description": "Lightweight TypeScript library for converting and generating colors",
     "year": 2024,
     "made_at": null,
     "url": {
@@ -199,7 +210,7 @@
   },
   {
     "name": "EverREST",
-    "description": null,
+    "description": "All-in-one backend API service for practicing building CRUD apps",
     "year": 2023,
     "made_at": "Educata",
     "url": {
@@ -212,7 +223,7 @@
   },
   {
     "name": "Payever components",
-    "description": null,
+    "description": "Angular UI components for payever's CommerceOS commerce platform",
     "year": 2023,
     "made_at": "Payever",
     "url": {
@@ -235,28 +246,18 @@
   },
   {
     "name": "Kvlividze - Learn georgian",
-    "description": null,
+    "description": "Website for learning the Georgian language",
     "year": 2023,
     "made_at": "Freelance",
     "url": {
       "live": "https://kvlividze.com/"
     },
-    "stacks": [
-      "Angular",
-      "Angular material",
-      "SCSS",
-      "RxJS",
-      "SweetAlert2",
-      "i18n",
-      "Express",
-      "MongoDB",
-      "JWT"
-    ],
+    "stacks": ["Angular", "Angular material", "i18n", "Express", "MongoDB"],
     "show_in_noteworthy_projects": false
   },
   {
     "name": "Rational number class",
-    "description": null,
+    "description": "Rational number class with arithmetic and comparison operators, plus decimal-to-fraction conversion",
     "year": 2020,
     "made_at": null,
     "url": {

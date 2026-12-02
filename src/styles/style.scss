@@ -3,3 +3,28 @@
 .kd-dock__text {
   padding-block: 0.25rem;
 }
+
+.kd-view-switch {
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    color: var(--kd-accent);
+  }
+}
+
+.kd-archive-card .kd-card__header > div {
+  flex-shrink: 0;
+}
+
+.kd-archive-card .kd-card__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (width <= 768px) {
+  footer {
+    padding: 2rem 0;
+  }
+}

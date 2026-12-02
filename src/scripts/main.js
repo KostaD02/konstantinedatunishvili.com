@@ -25,7 +25,10 @@ function initMainJs() {
 
   // ? Only a real gesture may hide the navbar, a restored or shifted scroll position never should
   for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) {
-    window.addEventListener(type, markInteraction, { once: true, passive: true });
+    window.addEventListener(type, markInteraction, {
+      once: true,
+      passive: true,
+    });
   }
   window.addEventListener("hashchange", handleHashChange);
 
@@ -107,7 +110,11 @@ function initMainJs() {
     if (scrollPosition === 0) {
       navbar.classList.remove("kd-navbar--hidden");
       navbar.classList.remove("kd-navbar--scrolled");
-    } else if (hasInteracted && !isAnchorScroll && scrollPosition > lastScrollPos) {
+    } else if (
+      hasInteracted &&
+      !isAnchorScroll &&
+      scrollPosition > lastScrollPos
+    ) {
       navbar.classList.add("kd-navbar--hidden");
       navbar.classList.add("kd-navbar--scrolled");
     } else {
@@ -189,11 +196,11 @@ function initMainJs() {
   function helloFromConsole() {
     console.log(
       "%cWelcome to my portfolio",
-      "color:#64ffda;font-size:28px;font-weight:bold"
+      "color:#64ffda;font-size:28px;font-weight:bold",
     );
     console.log(
       "%cI hope you like it!",
-      "color:#64ffda;font-size:20px;font-weight:bold"
+      "color:#64ffda;font-size:20px;font-weight:bold",
     );
   }
 }
