@@ -25,8 +25,6 @@ deploy the application to Firebase and set up [PR previews](https://docs.github.
 
 ## Create Nx workspace
 
-<a class="kd-skip kd-skip--inline" href="#build-nx-application">Skip to Build Nx application</a>
-
 Create a new Nx workspace using the following command:
 
 ```
@@ -78,8 +76,6 @@ Also create a [GitHub repository](https://docs.github.com/en/repositories/creati
 
 ## Build Nx application
 
-<a class="kd-skip kd-skip--inline" href="#deploying-application">Skip to Deploying application</a>
-
 Open `package.json` and add new build script:
 
 ```json
@@ -118,8 +114,6 @@ To deploy the application, we need to host the `browser` folder.
 
 ## Deploying application
 
-<a class="kd-skip kd-skip--inline" href="#deploying-to-firebase">Skip to Deploying to firebase</a>
-
 An application can be deployed on many hosting services,
 but I prefer Firebase since it offers an easy setup with GitHub Actions.
 While using GitHub Actions is optional, I recommend syncing it with GitHub for a smoother workflow.
@@ -130,8 +124,6 @@ We need to make a small modification to `ci.yml` to ensure it runs correctly. Fi
 This change will prevent issues when installing dependencies, as it will install modules based on the current [Node.js](https://nodejs.org/en) version.
 
 ## Deploying to firebase
-
-<a class="kd-skip kd-skip--inline" href="#summary">Skip to Summary</a>
 
 Deploying to Firebase can be done with a few commands.
 

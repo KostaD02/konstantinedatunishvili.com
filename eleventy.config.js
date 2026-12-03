@@ -96,6 +96,46 @@ module.exports = function (eleventyConfig) {
     }),
   });
 
+  // * Every heading gets a keyboard-only link that skips its section, subsections included
+  md.core.ruler.push("skip_links", (state) => {
+    const tokens = state.tokens;
+    const headings = [];
+
+    tokens.forEach((token, index) => {
+      if (token.type === "heading_open" && token.attrGet("id")) {
+        headings.push({
+          index,
+          id: token.attrGet("id"),
+          depth: Number(token.tag.slice(1)),
+          title: tokens[index + 1].children
+            .filter(
+              (child) => child.type === "text" || child.type === "code_inline",
+            )
+            .map((child) => child.content)
+            .join(""),
+        });
+      }
+    });
+
+    // ? Backwards, so an insertion never shifts the indexes still to be visited
+    for (let i = headings.length - 2; i >= 0; i--) {
+      const heading = headings[i];
+      // ? The next heading that is not a subsection of this one
+      const target = headings
+        .slice(i + 1)
+        .find((next) => next.depth <= heading.depth);
+
+      if (!target) {
+        continue;
+      }
+
+      const skip = new state.Token("html_block", "", 0);
+      skip.content = `<p><a class="kd-skip kd-skip--inline" href="#${md.utils.escapeHtml(target.id)}">Skip to ${md.utils.escapeHtml(target.title)}</a></p>\n`;
+      // ? heading_open, inline, heading_close: the link lands right after the heading
+      tokens.splice(heading.index + 3, 0, skip);
+    }
+  });
+
   md.use(markdownItHighlight, { auto: false });
 
   md.renderer.rules.table_open = () =>

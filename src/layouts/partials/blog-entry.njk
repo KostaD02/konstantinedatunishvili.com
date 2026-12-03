@@ -10,7 +10,7 @@
       <span class="kd-chip">{{ chip }}</span>
     {% endfor %}
   </div>
-  <time class="kd-teaser__meta" datetime="{{ post.data.date }}">
+  <time class="kd-teaser__meta" datetime="{{ post.data.date | isoDate }}">
     {{ post.data.date | blogDate }}
   </time>
 </article>

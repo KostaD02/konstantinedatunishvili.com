@@ -133,7 +133,7 @@
     "made_at": null,
     "url": {
       "github": "https://github.com/KostaD02/cryptographic-algorithms",
-      "url": "https://kostad02.github.io/cryptographic-algorithms/"
+      "live": "https://kostad02.github.io/cryptographic-algorithms/"
     },
     "stacks": ["JavaScript"],
     "show_in_noteworthy_projects": false
