@@ -27,7 +27,7 @@ In this article, you'll learn what `animation-timeline: view()` is, how it works
 
 ## What is animation-timeline?
 
-<a class="kd-skip kd-skip--inline" href="#what-does-view()-do?">Skip to What does view() do?</a>
+<a class="kd-skip kd-skip--inline" href="#what-does-view-do">Skip to What does view() do?</a>
 
 Traditionally, CSS animations are time based.
 They start when the element is rendered and run for a fixed duration (or infinitely).
@@ -135,7 +135,7 @@ When `div.fancy-element` enter in the viewport, the animation starts progressing
 
 ## Controlling when the animation starts and ends
 
-<a class="kd-skip kd-skip--inline" href="#entry,-exit,-and-cover-keywords">Skip to entry, exit, and cover keywords</a>
+<a class="kd-skip kd-skip--inline" href="#entry-exit-and-cover-keywords">Skip to entry, exit, and cover keywords</a>
 
 By default, `view()` uses the full visibility range, but you can adjust it using [`animation-range`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-range).
 

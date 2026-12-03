@@ -82,7 +82,15 @@ module.exports = function (eleventyConfig) {
     typographer: true,
   });
 
+  // * Default slugify percent-encodes punctuation (`?` -> `%3F`), breaking hand-written anchors
   md.use(markdownAnchor, {
+    slugify: (string) =>
+      String(string)
+        .trim()
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\s-]/gu, "")
+        .replace(/[\s-]+/g, "-")
+        .replace(/^-+|-+$/g, ""),
     permalink: markdownAnchor.permalink.headerLink({
       class: "kd-header-anchor",
     }),
