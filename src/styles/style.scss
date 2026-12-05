@@ -1,5 +1,43 @@
 @use "@kostad/brand/scss/main";
 
+// TODO: move this styling to brand
+
+.kd-prose blockquote p {
+  margin: 0;
+}
+
+.kd-prose ul:not(.kd-list),
+.kd-prose ol:not(.kd-list) {
+  padding-inline-start: 0;
+  margin-block: var(--kd-space-2) var(--kd-space-3);
+  list-style-position: inside;
+}
+
+.kd-prose ul:not(.kd-list) li,
+.kd-prose ol:not(.kd-list) li {
+  margin-bottom: var(--kd-space-1);
+}
+
+.kd-prose li > ul:not(.kd-list),
+.kd-prose li > ol:not(.kd-list) {
+  padding-inline-start: var(--kd-space-4);
+  margin-block: var(--kd-space-1) 0;
+}
+
+.kd-prose h2 {
+  margin: var(--kd-space-5) 0 var(--kd-space-3);
+}
+
+.kd-prose h3 {
+  margin: var(--kd-space-4) 0 var(--kd-space-2);
+}
+
+.kd-prose h4,
+.kd-prose h5,
+.kd-prose h6 {
+  margin: var(--kd-space-3) 0 var(--kd-space-2);
+}
+
 .kd-dock__text {
   padding-block: 0.25rem;
 }
