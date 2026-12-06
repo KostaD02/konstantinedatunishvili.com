@@ -320,6 +320,6 @@ In this guide, we covered how to turn a bare-metal machine into a working Arch L
 - Given the server a **static IP address**, so it is always found in the same place.
 - Enabled **SSH** for headless management and **Docker** for the services.
 
-The server is now ready for headless operation. You can disconnect the monitor and the keyboard, all future management happens over SSH. In the next part we will make sure it stays up 24/7. For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
+The server is now ready for headless operation. You can disconnect the monitor and the keyboard, all future management happens over SSH. In the next part we will make sure it stays up 24/7: [How to keep a home server running 24/7](/blog/keep-home-server-running/). For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
 
 Have fun!
