@@ -148,6 +148,6 @@ In this guide, we covered how to turn a blank second drive into permanent storag
 - Mounted the drive by **UUID** in `/etc/fstab`, with `nofail` so a missing drive never blocks the boot.
 - Tested the configuration **before** rebooting.
 
-The server has been expanded from a single boot drive to a dual-volume system, and `/mnt/data` is where everything from the next parts will live. In the next part we will configure Docker. For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
+The server has been expanded from a single boot drive to a dual-volume system, and `/mnt/data` is where everything from the next parts will live. In the next part we will configure Docker: [How to configure Docker for a home server](/blog/docker-home-server-setup/). For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
 
 Have fun!
