@@ -19,6 +19,8 @@ We already installed Docker in the [second part](/blog/install-arch-linux-home-s
 
 > **TL;DR**: Point `data-root` at the data drive and cap the logs in `/etc/docker/daemon.json`, restart Docker, keep every stack in `/opt/stacks/<category>/<app>` and create one external network called `proxy-nw`.
 
+> **Keep in mind**: we edit files with `vim` in this article. If you do not know `vim`, replace it with `nano` in the commands, it is the easiest way. In `nano`, press `Ctrl + O` to save and `Ctrl + X` to exit.
+
 ## Check the installation
 
 Docker Engine and Docker Compose were part of the extra packages in the install. Check that both are there:

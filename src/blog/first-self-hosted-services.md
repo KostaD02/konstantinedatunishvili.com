@@ -21,6 +21,8 @@ In this article, you will learn how to deploy a service with [Docker Compose](ht
 
 > **Keep in mind**: these are stacks which I want to use. You can install whatever you want. The important part is that you understand the process and can replicate it for other services.
 
+> **Keep in mind**: we edit files with `vim` in this article. If you do not know `vim`, replace it with `nano` in the commands, it is the easiest way. In `nano`, press `Ctrl + O` to save and `Ctrl + X` to exit.
+
 ## Homarr
 
 Homarr is a sleek, modern dashboard for your home lab. It allows you to organize all your future services in one place.

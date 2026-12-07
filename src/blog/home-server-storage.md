@@ -21,6 +21,8 @@ In this article, you will learn how to partition, format and mount a second driv
 
 > **Keep in mind**: if your server only has one drive, you can skip the partitioning. You are already using its full capacity at the root partition (`/`). Just create the folder with `sudo mkdir -p /mnt/data` and `sudo chown $USER:$USER /mnt/data`, so the paths in the next parts still work.
 
+> **Keep in mind**: we edit files with `vim` in this article. If you do not know `vim`, replace it with `nano` in the commands, it is the easiest way. In `nano`, press `Ctrl + O` to save and `Ctrl + X` to exit.
+
 ## Find the drive
 
 Before we can mount a drive, we have to identify it. List all block devices:

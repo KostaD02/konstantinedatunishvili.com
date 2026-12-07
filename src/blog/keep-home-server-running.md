@@ -21,6 +21,8 @@ In this article, you will learn how to configure the BIOS, the kernel and [syste
 
 > **Keep in mind**: if you do not need 24/7 uptime, or you prefer to put the machine to sleep yourself, you can skip this part. Just expect SSH disconnects and unexpected shutdowns.
 
+> **Keep in mind**: we edit files with `vim` in this article. If you do not know `vim`, replace it with `nano` in the commands, it is the easiest way. In `nano`, press `Ctrl + O` to save and `Ctrl + X` to exit.
+
 ## BIOS: the "Stay Alive" foundation
 
 Before the OS even loads, the hardware must be told never to accept a powered-down state.
