@@ -8,7 +8,7 @@ date: 2025-03-14
 chips: ["Nx", "Angular", "NestJs", "Docker"]
 tags:
   - post
-  - tech
+  - web
 ---
 
 Let's assume that you already have a working [Nx](https://nx.dev/) monorepo with an [Angular](https://angular.dev/) and [Nest](https://nestjs.com/)

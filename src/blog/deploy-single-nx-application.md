@@ -8,7 +8,7 @@ date: 2025-05-12
 chips: ["Nx", "Angular", "Firebase"]
 tags:
   - post
-  - tech
+  - web
 ---
 
 If you've built a single application within an [Nx monorepo](https://nx.dev/),

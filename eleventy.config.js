@@ -99,7 +99,7 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("parseUrlLastSegment", function (url) {
-    // ? /blog/page/2 and /tags/tech/page/2 still belong to the blog and to the tech tag
+    // ? /blog/page/2 and /tags/web/page/2 still belong to the blog and to the web tag
     return (
       url
         .replace(/\/page\/\d+(\.html)?$/, "")

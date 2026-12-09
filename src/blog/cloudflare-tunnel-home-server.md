@@ -8,7 +8,6 @@ date: 2026-12-11
 chips: ["Self-host", "Cloudflare", "Docker"]
 tags:
   - post
-  - tech
   - self-host
 ---
 

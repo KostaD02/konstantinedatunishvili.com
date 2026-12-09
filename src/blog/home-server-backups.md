@@ -8,7 +8,6 @@ date: 2026-12-12
 chips: ["Self-host", "Backup", "Linux"]
 tags:
   - post
-  - tech
   - self-host
 ---
 

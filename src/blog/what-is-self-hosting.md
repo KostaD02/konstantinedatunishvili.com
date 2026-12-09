@@ -8,7 +8,6 @@ date: 2026-12-05
 chips: ["Self-host", "Docker", "Linux"]
 tags:
   - post
-  - tech
   - self-host
 ---
 

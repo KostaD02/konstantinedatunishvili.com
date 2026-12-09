@@ -8,7 +8,6 @@ date: 2026-12-07
 chips: ["Self-host", "Linux", "systemd"]
 tags:
   - post
-  - tech
   - self-host
 ---
 

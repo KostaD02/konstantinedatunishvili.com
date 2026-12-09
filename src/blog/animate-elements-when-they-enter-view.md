@@ -8,7 +8,7 @@ date: 2026-01-02
 chips: ["CSS", "Animations", "Web"]
 tags:
   - post
-  - tech
+  - web
 ---
 
 Scroll based animations have traditionally required [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript),

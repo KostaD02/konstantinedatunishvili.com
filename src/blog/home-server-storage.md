@@ -8,7 +8,6 @@ date: 2026-12-08
 chips: ["Self-host", "Linux", "Storage"]
 tags:
   - post
-  - tech
   - self-host
 ---
 
