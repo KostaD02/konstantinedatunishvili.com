@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
+const { listPages } = require("./pagination");
 
 const BASE_URL = "https://konstantinedatunishvili.com";
 const REPO_DIR = path.join(__dirname, "..");
@@ -82,9 +83,11 @@ function fillArticlesRoutes() {
   const articlesDir = path.join(SRC_DIR, "blog");
   const articleFiles = fs.readdirSync(articlesDir);
   let newestArticle = "";
+  const articles = [];
 
   for (const file of articleFiles) {
     if (path.extname(file) === ".md") {
+      articles.push(file);
       const filePath = path.join(articlesDir, file);
       const fileContent = fs.readFileSync(filePath, "utf-8");
       const match = fileContent.match(/^date:\s*(\d{4}-\d{2}-\d{2})/m);
@@ -101,12 +104,20 @@ function fillArticlesRoutes() {
     }
   }
 
-  return newestArticle;
+  return { newestArticle, articles };
 }
 
 async function main() {
-  const newestArticle = fillArticlesRoutes();
+  const { newestArticle, articles } = fillArticlesRoutes();
   routesMap.get("/blog").lastMod = newestArticle;
+
+  // * Page one is /blog itself, the rest are the paginated listing pages
+  for (const page of listPages("/blog", articles).slice(1)) {
+    routesMap.set(page.hrefs[page.pageNumber], {
+      lastMod: newestArticle,
+      priority: 0.5,
+    });
+  }
 
   let content = "";
   for (const [route, info] of routesMap) {

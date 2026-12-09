@@ -5,6 +5,10 @@ const pluginRev = require("eleventy-plugin-rev");
 const markdownIt = require("markdown-it");
 const markdownAnchor = require("markdown-it-anchor");
 const markdownItHighlight = require("markdown-it-highlightjs");
+const { listPages } = require("./scripts/pagination");
+
+// ? Collections built below, they are not blog tags and must stay out of the tag navigation
+const GENERATED_COLLECTIONS = ["blogPages", "tagPages"];
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(pluginRev);
@@ -27,6 +31,26 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/sitemap.xml");
   eleventyConfig.addPassthroughCopy("src/_redirects");
   eleventyConfig.addPassthroughCopy("src/_headers");
+
+  // * Listing pages are chunked here so the blog and every tag share one page size and one link set
+  eleventyConfig.addCollection("blogPages", function (collectionApi) {
+    return listPages("/blog", [...collectionApi.getFilteredByTag("post")].reverse());
+  });
+
+  eleventyConfig.addCollection("tagPages", function (collectionApi) {
+    const posts = [...collectionApi.getFilteredByTag("post")].reverse();
+    const tags = [...new Set(posts.flatMap((post) => post.data.tags))].filter(
+      (tag) => tag !== "post",
+    );
+
+    return tags.flatMap((tag) =>
+      listPages(
+        `/tags/${tag.toLowerCase()}`,
+        posts.filter((post) => post.data.tags.includes(tag)),
+        { tag },
+      ),
+    );
+  });
 
   eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
 
@@ -65,7 +89,9 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("tagNavigationList", function (data) {
-    return Object.keys(data).filter((tag) => tag !== "post");
+    return Object.keys(data).filter(
+      (tag) => tag !== "post" && GENERATED_COLLECTIONS.includes(tag) === false,
+    );
   });
 
   eleventyConfig.addFilter("isBlogPage", function (page) {
@@ -73,7 +99,14 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("parseUrlLastSegment", function (url) {
-    return url.split("/").pop().split(".")[0] || "all";
+    // ? /blog/page/2 and /tags/tech/page/2 still belong to the blog and to the tech tag
+    return (
+      url
+        .replace(/\/page\/\d+(\.html)?$/, "")
+        .split("/")
+        .pop()
+        .split(".")[0] || "all"
+    );
   });
 
   const md = markdownIt({

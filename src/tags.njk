@@ -2,24 +2,24 @@
 layout: "base.njk"
 noindex: true
 pagination:
-  data: collections
+  data: collections.tagPages
   size: 1
-  alias: tag
-  filter:
-    - all
-    - post
-permalink: /tags/{{ tag | lower }}.html
+  alias: tagPage
+permalink: "{{ tagPage.file }}"
 eleventyComputed:
-  title: 'Posts tagged "{{ tag }}"'
-  description: 'Every post on konstantinedatunishvili.com tagged {{ tag }}, covering front-end development, Angular, Nx and the web.'
+  title: 'Posts tagged "{{ tagPage.tag }}"{% if tagPage.pageNumber > 0 %}, page {{ tagPage.pageNumber + 1 }} of {{ tagPage.totalPages }}{% endif %}'
+  description: 'Every post on konstantinedatunishvili.com tagged {{ tagPage.tag }}, covering front-end development, Angular, Nx and the web.'
 ---
 
 <section class="kd-section kd-measure-xxxl">
-  <h1 class="kd-fw-medium">Posts tagged “{{ tag }}”</h1>
+  <h1 class="kd-fw-medium">Posts tagged “{{ tagPage.tag }}”</h1>
   {% include "tag-list.njk" %}
   <div class="kd-d-flex kd-flex-column kd-gap-5 kd-mt-5">
-    {%- for post in collections[tag] | reverse -%}
+    {%- for post in tagPage.posts -%}
       {% include "blog-entry.njk" %}
     {%- endfor -%}
   </div>
+  {% set pager = tagPage %}
+  {% set pagerLabel = "Pages of posts tagged " + tagPage.tag %}
+  {% include "pagination.njk" %}
 </section>

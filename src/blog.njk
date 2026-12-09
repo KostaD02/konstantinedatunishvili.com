@@ -1,16 +1,24 @@
 ---
 layout: "base.njk"
-title: Blog
 description: "Articles on front-end development: Angular, Nx monorepos, Docker and modern CSS, written from day-to-day work."
-permalink: "blog.html"
+pagination:
+  data: collections.blogPages
+  size: 1
+  alias: blogPage
+permalink: "{{ blogPage.file }}"
+eleventyComputed:
+  title: "Blog{% if blogPage.pageNumber > 0 %}, page {{ blogPage.pageNumber + 1 }} of {{ blogPage.totalPages }}{% endif %}"
 ---
 
 <section class="kd-section kd-measure-xxxl">
   <h1 class="kd-fw-medium">Blog</h1>
   {% include "tag-list.njk" %}
   <div class="kd-d-flex kd-flex-column kd-gap-5 kd-mt-5">
-    {%- for post in collections.post | reverse -%}
+    {%- for post in blogPage.posts -%}
       {% include "blog-entry.njk" %}
     {%- endfor -%}
   </div>
+  {% set pager = blogPage %}
+  {% set pagerLabel = "Blog pages" %}
+  {% include "pagination.njk" %}
 </section>

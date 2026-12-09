@@ -1,0 +1,27 @@
+{%- if pager.totalPages > 1 -%}
+  {%- set previousHref = pager.hrefs[pager.pageNumber - 1] if pager.pageNumber > 0 else "" -%}
+  {%- set nextHref = pager.hrefs[pager.pageNumber + 1] if pager.pageNumber + 1 < pager.totalPages else "" -%}
+  <nav class="kd-d-flex kd-flex-wrap kd-items-center kd-justify-between kd-gap-3 kd-mt-5" aria-label="{{ pagerLabel | default("Pagination") }}">
+    {%- if previousHref -%}
+      <a class="kd-btn kd-btn--sm kd-btn--ghost" href="{{ previousHref }}" rel="prev">Previous</a>
+    {%- else -%}
+      <span class="kd-btn kd-btn--sm kd-btn--ghost" aria-disabled="true">Previous</span>
+    {%- endif -%}
+    <ul class="kd-list-plain kd-d-flex kd-flex-wrap kd-items-center kd-gap-3">
+      {%- for href in pager.hrefs -%}
+        <li>
+          {%- if loop.index0 === pager.pageNumber -%}
+            <span class="kd-link kd-active" aria-current="page">{{ loop.index }}</span>
+          {%- else -%}
+            <a class="kd-link" href="{{ href }}" aria-label="Page {{ loop.index }}">{{ loop.index }}</a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if nextHref -%}
+      <a class="kd-btn kd-btn--sm kd-btn--ghost" href="{{ nextHref }}" rel="next">Next</a>
+    {%- else -%}
+      <span class="kd-btn kd-btn--sm kd-btn--ghost" aria-disabled="true">Next</span>
+    {%- endif -%}
+  </nav>
+{%- endif -%}
