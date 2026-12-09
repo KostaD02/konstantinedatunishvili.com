@@ -19,9 +19,7 @@ In this article, you will learn how to configure the BIOS, the kernel and [syste
 
 > **TL;DR**: Turn on AC power recovery in the BIOS, add `consoleblank=0 pcie_aspm=off` to GRUB, mask the sleep targets, tell `logind` to ignore the power button and the lid, and turn off Wi-Fi power saving.
 
-> **Keep in mind**: if you do not need 24/7 uptime, or you prefer to put the machine to sleep yourself, you can skip this part. Just expect SSH disconnects and unexpected shutdowns.
-
-> **Keep in mind**: we edit files with `vim` in this article. If you do not know `vim`, replace it with `nano` in the commands, it is the easiest way. In `nano`, press `Ctrl + O` to save and `Ctrl + X` to exit.
+> **Keep in mind**: if you do not need 24/7 uptime, or you prefer to put the machine to sleep yourself, you can skip this part. Just expect SSH disconnects and unexpected shutdowns. I edit files with `vim` in this article. If you do not know `vim`, replace it with `nano` in the commands, it is the easiest way. In `nano`, press `Ctrl + O` to save and `Ctrl + X` to exit.
 
 ## BIOS: the "Stay Alive" foundation
 

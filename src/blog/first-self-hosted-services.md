@@ -5,7 +5,7 @@ description: Deploy a dashboard and a pastebin with Docker Compose, and learn th
 image: "/assets/images/first-self-hosted-services.png"
 imageAlt: Dashboard illustration
 date: 2026-12-10
-chips: ["Self-host", "Docker", "Homarr"]
+chips: ["Self-host", "Docker"]
 tags:
   - post
   - tech
@@ -19,9 +19,7 @@ In this article, you will learn how to deploy a service with [Docker Compose](ht
 
 > **TL;DR**: Every service is the same four steps. Create a folder in `/opt/stacks`, write a `docker-compose.yml`, run `docker compose up -d` and open the port in your browser.
 
-> **Keep in mind**: these are stacks which I want to use. You can install whatever you want. The important part is that you understand the process and can replicate it for other services.
-
-> **Keep in mind**: we edit files with `vim` in this article. If you do not know `vim`, replace it with `nano` in the commands, it is the easiest way. In `nano`, press `Ctrl + O` to save and `Ctrl + X` to exit.
+> **Keep in mind**: these are stacks which I want to use. You can install whatever you want. The important part is that you understand the process and can replicate it for other services. I edit files with `vim` in this article. If you do not know `vim`, replace it with `nano` in the commands, it is the easiest way. In `nano`, press `Ctrl + O` to save and `Ctrl + X` to exit.
 
 ## Homarr
 
@@ -164,6 +162,6 @@ A few commands you will use all the time. Run them inside the folder of the stac
 
 In this guide, we covered how to deploy a service with Docker Compose. We have successfully deployed two services on our Arch Linux server: Homarr (dashboard) and MicroBin (pastebin). They are now reachable in the browser, but only from inside your network.
 
-You can add more services by following the same process. Check out my stacks [here](https://github.com/KostaD02/personal-lab/tree/main/stacks). In the next part we will make a service reachable from outside, without opening a single port.
+You can add more services by following the same process. Check out my stacks [here](https://github.com/KostaD02/personal-lab/tree/main/stacks). In the next part we will make a service reachable from outside, without opening a single port: [How to expose a self-hosted service without opening a port](/blog/cloudflare-tunnel-home-server/).
 
 Have fun!
