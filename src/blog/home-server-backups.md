@@ -327,6 +327,6 @@ In this guide, we covered how to replace a backup that **claimed** success with 
 - **Integrity Layer**: a set is promoted to `latest` only when every phase passed. Partial sets are quarantined as `FAILED_*`, and pruning can never delete the last good one.
 - **Scheduling Layer**: a systemd timer with `Persistent=true` and a 4-hour limit, so missed nights are caught up and a stuck run does not block the next one.
 
-In the next part we will put the server to work and self-host n8n. For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
+In the next part we will learn how to keep an eye on the server and keep it healthy: [How to monitor and maintain a home server](/blog/monitor-maintain-home-server/). For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
 
 Have fun!
