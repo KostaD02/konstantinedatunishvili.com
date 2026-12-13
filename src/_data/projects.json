@@ -5,7 +5,8 @@
     "year": 2026,
     "made_at": null,
     "url": {
-      "github": "https://github.com/KostaD02/FlipperLog"
+      "github": "https://github.com/KostaD02/FlipperLog",
+      "live": "https://lab.flipper.net/apps/flipperlog"
     },
     "stacks": ["C", "Flipper Zero", "Arduino"],
     "show_in_noteworthy_projects": true
