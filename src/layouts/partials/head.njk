@@ -4,7 +4,7 @@
   {%- set pageTitle = metaTitle | default(title + " | Konstantine Datunishvili" if title else "Konstantine Datunishvili") -%}
   {%- set socialTitle = metaTitle | default(title | default("Konstantine Datunishvili - Portfolio")) -%}
   {%- set pageDescription = description | default("Konstantine Datunishvili is a Senior Front-End Developer building Angular and Nx applications, with a blog about modern web development.") -%}
-  {%- set ogImage = image | default("/assets/images/logo_500x500.png") -%}
+  {%- set ogImage = image | default("/assets/images/logo_500x500.png", true) -%}
   {%- if ".png" in ogImage -%}
     {%- set ogImageSize = ogImage | imageSize -%}
   {%- endif %}
@@ -28,7 +28,7 @@
   <meta property="og:title" content="{{ socialTitle }}"/>
   <meta property="og:description" content="{{ pageDescription }}"/>
   <meta property="og:image" content="{{ consts.site }}{{ ogImage }}"/>
-  <meta property="og:image:alt" content="{{ imageAlt | default('Konstantine Datunishvili') }}"/>
+  <meta property="og:image:alt" content="{{ imageAlt | default('Konstantine Datunishvili', true) }}"/>
   {%- if ogImageSize %}
   <meta property="og:image:type" content="image/png"/>
   <meta property="og:image:width" content="{{ ogImageSize.width }}"/>
@@ -45,7 +45,7 @@
   <meta name="twitter:title" content="{{ socialTitle }}"/>
   <meta name="twitter:description" content="{{ pageDescription }}"/>
   <meta name="twitter:image" content="{{ consts.site }}{{ ogImage }}"/>
-  <meta name="twitter:image:alt" content="{{ imageAlt | default('Konstantine Datunishvili') }}"/>
+  <meta name="twitter:image:alt" content="{{ imageAlt | default('Konstantine Datunishvili', true) }}"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
   {%- set fontHref = "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" %}

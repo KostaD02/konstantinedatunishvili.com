@@ -28,5 +28,21 @@
     "stacks": ["Angular", "Express", "MongoDB", "Full-stack", "QR Codes"],
     "readMore": "qr-project",
     "isExternal": false
+  },
+  {
+    "type": "Blog",
+    "title": "Self-hosting series",
+    "url": "/tags/self-host",
+    "backgroundUrl": "./assets/images/self-hosting-series.png",
+    "description": "I write step-by-step guides about the things I build and run. The biggest one is a series about self-hosting: a home server from an empty drive to services you can reach from outside, with backups and monitoring. It is the same setup I run at home.",
+    "stacks": [
+      "Arch Linux",
+      "Docker",
+      "Cloudflare Tunnel",
+      "Backups",
+      "Monitoring"
+    ],
+    "readMore": "/tags/self-host",
+    "isExternal": false
   }
 ]

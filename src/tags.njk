@@ -9,6 +9,8 @@ permalink: "{{ tagPage.file }}"
 eleventyComputed:
   title: 'Posts tagged "{{ tagPage.tag }}"{% if tagPage.pageNumber > 0 %}, page {{ tagPage.pageNumber + 1 }} of {{ tagPage.totalPages }}{% endif %}'
   description: 'Every post on konstantinedatunishvili.com tagged {{ tagPage.tag }}, covering front-end development, Angular, Nx and the web.'
+  image: '{{ tagImages[tagPage.tag].image }}'
+  imageAlt: '{{ tagImages[tagPage.tag].imageAlt }}'
 ---
 
 <section class="kd-section kd-measure-xxxl">
