@@ -27,6 +27,14 @@ module.exports = function (eleventyConfig) {
       "scripts/kostad-brand.min.js",
   });
 
+  // * Only the entry and its chunks, a page downloads just the chunks its diagram types need
+  eleventyConfig.addPassthroughCopy({
+    "node_modules/mermaid/dist/mermaid.esm.min.mjs":
+      "scripts/mermaid/mermaid.esm.min.mjs",
+    "node_modules/mermaid/dist/chunks/mermaid.esm.min/*.mjs":
+      "scripts/mermaid/chunks/mermaid.esm.min",
+  });
+
   eleventyConfig.addPassthroughCopy("src/robots.txt");
   eleventyConfig.addPassthroughCopy("src/sitemap.xml");
   eleventyConfig.addPassthroughCopy("src/_redirects");
@@ -170,6 +178,18 @@ module.exports = function (eleventyConfig) {
   });
 
   md.use(markdownItHighlight, { auto: false });
+
+  // * Mermaid blocks are drawn in the browser, without JavaScript the source stays readable
+  const renderFence = md.renderer.rules.fence;
+  md.renderer.rules.fence = (tokens, index, options, env, self) => {
+    const token = tokens[index];
+
+    if (token.info.trim() !== "mermaid") {
+      return renderFence(tokens, index, options, env, self);
+    }
+
+    return `<figure class="kd-diagram"><pre class="mermaid">${md.utils.escapeHtml(token.content)}</pre></figure>\n`;
+  };
 
   md.renderer.rules.table_open = () =>
     '<div class="kd-table-scroll"><table class="kd-rows">';

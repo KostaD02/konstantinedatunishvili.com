@@ -61,6 +61,163 @@
   overflow-wrap: anywhere;
 }
 
+.kd-diagram {
+  margin: 0 0 var(--kd-space-3);
+  overflow-x: auto;
+  text-align: center;
+
+  // ? Once drawn, the block is a picture and not code, so it loses the code block look
+  pre.mermaid[data-processed] {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: none;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  // ? Mermaid measures labels outside the article, prose sizes and margins here would cut them
+  svg p {
+    margin: 0;
+    font-size: inherit;
+    line-height: 1.5;
+  }
+}
+
+// ? Hide the source only while a script is about to draw it, without JavaScript it stays readable
+.kd-js .kd-diagram pre.mermaid:not([data-processed]) {
+  min-height: 12rem;
+  visibility: hidden;
+}
+
+.kd-zoomable {
+  cursor: zoom-in;
+
+  &:focus-visible {
+    outline: var(--kd-focus-ring-width) var(--kd-focus-ring-style)
+      var(--kd-focus-ring-color);
+    outline-offset: var(--kd-focus-ring-offset);
+  }
+}
+
+.kd-lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: var(--kd-space-5) var(--kd-space-4) var(--kd-space-4);
+  border: 0;
+  background: var(--kd-bg-alpha);
+  backdrop-filter: blur(6px);
+
+  &::backdrop {
+    background: transparent;
+  }
+
+  &[open] {
+    display: grid;
+  }
+}
+
+.kd-lightbox__content {
+  display: flex;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: zoom-out;
+
+  // ? Auto margins center a small picture and fall back to 0 once it overflows, so nothing gets cut
+  img,
+  svg {
+    flex: none;
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    border-radius: var(--kd-radius-md);
+    cursor: default;
+  }
+
+  svg p {
+    margin: 0;
+    font-size: inherit;
+    line-height: 1.5;
+  }
+}
+
+.kd-lightbox__content--zoomed {
+  img,
+  svg {
+    cursor: grab;
+  }
+}
+
+.kd-lightbox__content--dragging {
+  user-select: none;
+
+  img,
+  svg {
+    cursor: grabbing;
+  }
+}
+
+.kd-lightbox__toolbar {
+  position: absolute;
+  inset-block-start: var(--kd-space-3);
+  inset-inline-end: var(--kd-space-3);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--kd-space-2);
+}
+
+.kd-lightbox__level {
+  min-width: 3.5rem;
+  font-size: var(--kd-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--kd-text-muted);
+}
+
+.kd-lightbox__button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--kd-border);
+  border-radius: 50%;
+  background: var(--kd-bg-elevated);
+  color: var(--kd-text-bright);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    color: var(--kd-accent);
+    border-color: var(--kd-accent);
+  }
+
+  &:focus-visible {
+    outline: var(--kd-focus-ring-width) var(--kd-focus-ring-style)
+      var(--kd-focus-ring-color);
+    outline-offset: var(--kd-focus-ring-offset);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+html:has(.kd-lightbox[open]) {
+  overflow: hidden;
+}
+
 @media (width <= 768px) {
   footer {
     padding: 2rem 0;

@@ -7,6 +7,7 @@ schemaType: "BlogPosting"
 <div class="kd-scroll-progress kd-scroll-progress--subject" aria-hidden="true"></div>
 
 {% set imageSize = image | imageSize %}
+<script>document.documentElement.classList.add("kd-js");</script>
 <section class="kd-section kd-measure-md">
   <article class="kd-prose kd-scroll-subject">
     <img
@@ -21,3 +22,4 @@ schemaType: "BlogPosting"
     {{ content | safe }}
   </article>
 </section>
+<script type="module" src="/scripts/article.js"></script>

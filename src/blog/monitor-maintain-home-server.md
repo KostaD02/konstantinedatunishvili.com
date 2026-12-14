@@ -266,7 +266,26 @@ The script also writes the same result as JSON to `/opt/stacks/.backup-status.js
 
 Everything so far has one weak point, you have to remember to look. On my server I do not have to. It sends me a message on Telegram when something is wrong, and it stays quiet when everything is fine.
 
-![The backup script every night and a temperature timer every 10 minutes write status files into /opt/stacks. n8n reads them every 10 minutes, asks Glances for the busiest containers and sends a Telegram message only when something is wrong.](/assets/images/home-server-monitoring-flow.png)
+```mermaid
+flowchart LR
+    accTitle: How the server tells me when something is wrong
+    accDescr: The backup script every night and a temperature timer every 10 minutes write status files into /opt/stacks. n8n reads them every 10 minutes, asks Glances for the busiest containers and sends a Telegram message only when something is wrong.
+    subgraph server["My server"]
+        BK["Backup script<br/>every night"] --> BS[".backup-status.json"]
+        TT["Temperature timer<br/>every 10 minutes"] --> HT[".host-temps.json"]
+
+        subgraph stacks["/opt/stacks, read-only for n8n"]
+            BS
+            HT
+        end
+
+        BS --> N["n8n<br/>checks every 10 minutes"]
+        HT --> N
+        G["Glances"] -. "busiest containers" .-> N
+    end
+
+    N --> T["Telegram<br/>a message only when<br/>something is wrong"]
+```
 
 Here is how it works:
 

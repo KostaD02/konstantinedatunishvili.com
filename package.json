@@ -23,6 +23,7 @@
     "sass": "^1.77.6"
   },
   "dependencies": {
-    "@kostad/brand": "^1.8.0"
+    "@kostad/brand": "^1.8.0",
+    "mermaid": "12.3.0"
   }
 }

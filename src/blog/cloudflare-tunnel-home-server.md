@@ -35,7 +35,21 @@ A tunnel flips the direction. The server dials **out** to Cloudflare and holds t
 
 ## How it works
 
-![The browser talks HTTPS to the Cloudflare edge. The edge pushes the request down a connection that cloudflared opened from inside our server, and cloudflared passes it over the proxy-nw network to the service.](/assets/images/cloudflare-tunnel-flow.png)
+```mermaid
+flowchart LR
+    accTitle: How a request reaches the service through the tunnel
+    accDescr: The browser talks HTTPS to the Cloudflare edge. The edge pushes the request down a connection that cloudflared opened from inside our server, and cloudflared passes it over the proxy-nw network to the service.
+    B["Browser"] -- HTTPS --> CF["Cloudflare edge<br/>TLS terminates here"]
+    CF -- "request pushed down the tunnel" --> CD
+
+    subgraph host["Our server"]
+        subgraph net["proxy-nw network"]
+            CD["cloudflared"] -- HTTP --> S["service:PORT"]
+        end
+    end
+
+    CD -. "connection opened outbound, from the inside" .-> CF
+```
 
 The request hits Cloudflare first. Cloudflare matches the hostname against our routes and pushes it down the open connection to `cloudflared`. From there it reaches the target container **by name**, over our shared `proxy-nw` network.
 
