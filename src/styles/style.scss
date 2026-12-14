@@ -2,6 +2,19 @@
 
 // TODO: move this styling to brand
 
+// ? Fast taps on controls should act as taps, not as a double-tap page zoom
+a,
+button,
+input,
+select,
+textarea,
+label,
+summary,
+[role="button"],
+.kd-lightbox__content {
+  touch-action: manipulation;
+}
+
 .kd-prose blockquote p {
   margin: 0;
 }
@@ -132,7 +145,6 @@
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  cursor: zoom-out;
 
   // ? Auto margins center a small picture and fall back to 0 once it overflows, so nothing gets cut
   img,

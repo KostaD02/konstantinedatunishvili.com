@@ -108,7 +108,6 @@ function initLightbox() {
   let natural = { width: 1, height: 1 };
   let step = 0;
   let drag = null;
-  let dragged = false;
 
   dialog
     .querySelector("[data-close]")
@@ -129,34 +128,6 @@ function initLightbox() {
     }
   });
 
-  // ? The SVG box can be bigger than the drawing, so only the drawing itself counts as the picture
-  dialog.addEventListener("click", (event) => {
-    if (!picture || event.target.closest(".kd-lightbox__toolbar")) {
-      return;
-    }
-
-    // ? Letting go of a drag also fires a click, that must not close the view
-    if (dragged) {
-      dragged = false;
-      return;
-    }
-
-    const drawing =
-      picture.tagName === "IMG"
-        ? picture
-        : picture.querySelector("g") || picture;
-    const box = drawing.getBoundingClientRect();
-    const isInside =
-      event.clientX >= box.left &&
-      event.clientX <= box.right &&
-      event.clientY >= box.top &&
-      event.clientY <= box.bottom;
-
-    if (!isInside) {
-      dialog.close();
-    }
-  });
-
   // * Touch screens already pan an overflowing box, a mouse needs to drag it
   content.addEventListener("pointerdown", (event) => {
     if (event.pointerType !== "mouse" || step === 0 || event.button !== 0) {
@@ -169,7 +140,6 @@ function initLightbox() {
       left: content.scrollLeft,
       top: content.scrollTop,
     };
-    dragged = false;
     content.setPointerCapture(event.pointerId);
     content.classList.add("kd-lightbox__content--dragging");
   });
@@ -180,10 +150,6 @@ function initLightbox() {
 
     const dx = event.clientX - drag.x;
     const dy = event.clientY - drag.y;
-
-    if (Math.abs(dx) + Math.abs(dy) > 4) {
-      dragged = true;
-    }
 
     content.scrollLeft = drag.left - dx;
     content.scrollTop = drag.top - dy;
