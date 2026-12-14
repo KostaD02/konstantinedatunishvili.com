@@ -1,0 +1,29 @@
+---
+permalink: llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ consts.name }}
+
+> {{ consts.jobTitle }} building Angular and Nx applications, an educator and a tech enthusiast. This site has my projects and a blog with step-by-step guides written from day-to-day work.
+
+Every article below is a single page with a short description. Articles in the same section build on each other, oldest first.
+{%- for tag in collections | tagNavigationList %}{% if tag !== "all" %}
+
+## {{ tag | capitalCase }}
+{% for post in collections[tag] %}
+- [{{ post.data.title | safe }}]({{ consts.site }}/blog/{{ post.page.fileSlug }}/): {{ post.data.description | safe }}
+{%- endfor %}
+{%- endif %}{% endfor %}
+
+## Pages
+
+- [Home]({{ consts.site }}/): who I am, where I worked and what I built
+- [Blog]({{ consts.site }}/blog): every article, newest first
+- [Archive]({{ consts.site }}/archive): all of my projects
+- [Resume]({{ consts.site }}/assets/files/resume.pdf): my resume as a PDF
+
+## Optional
+
+- [Feed]({{ consts.site }}/feed.xml): Atom feed with the full text of every article
+- [personal-lab]({{ consts.url.github }}/personal-lab): the Docker Compose stacks and scripts behind the self-hosting series
+- [GitHub]({{ consts.url.github }}): my other projects
