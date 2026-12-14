@@ -1,7 +1,7 @@
 const fs = require("fs");
+const { createHash } = require("crypto");
 const path = require("path");
 const eleventySass = require("eleventy-sass");
-const pluginRev = require("eleventy-plugin-rev");
 const markdownIt = require("markdown-it");
 const markdownAnchor = require("markdown-it-anchor");
 const markdownItHighlight = require("markdown-it-highlightjs");
@@ -11,9 +11,7 @@ const { listPages } = require("./scripts/pagination");
 const GENERATED_COLLECTIONS = ["blogPages", "tagPages"];
 
 module.exports = function (eleventyConfig) {
-  eleventyConfig.addPlugin(pluginRev);
   eleventyConfig.addPlugin(eleventySass, {
-    rev: true,
     sass: {
       loadPaths: ["node_modules"],
       charset: false,
@@ -24,15 +22,41 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/scripts");
   eleventyConfig.addPassthroughCopy({
     "node_modules/@kostad/brand/dist/kostad-brand.min.js":
-      "scripts/kostad-brand.min.js",
+      "vendor/kostad-brand/kostad-brand.min.js",
   });
 
   // * Only the entry and its chunks, a page downloads just the chunks its diagram types need
   eleventyConfig.addPassthroughCopy({
     "node_modules/mermaid/dist/mermaid.esm.min.mjs":
-      "scripts/mermaid/mermaid.esm.min.mjs",
+      "vendor/mermaid/mermaid.esm.min.mjs",
     "node_modules/mermaid/dist/chunks/mermaid.esm.min/*.mjs":
-      "scripts/mermaid/chunks/mermaid.esm.min",
+      "vendor/mermaid/chunks/mermaid.esm.min",
+  });
+
+  // ! Every file that changes an output must be listed here, a missing one leaves readers on a stale copy for a year
+  const ASSET_SOURCES = {
+    "/vendor/kostad-brand/kostad-brand.min.js": [
+      "node_modules/@kostad/brand/dist/kostad-brand.min.js",
+    ],
+    "/vendor/mermaid/mermaid.esm.min.mjs": [
+      "node_modules/mermaid/dist/mermaid.esm.min.mjs",
+    ],
+    // ? The stylesheet is compiled while pages render, so its inputs and their versions stand in for it
+    "/styles/style.css": [
+      "src/styles/style.scss",
+      "node_modules/@kostad/brand/package.json",
+      "node_modules/sass/package.json",
+    ],
+  };
+
+  // * The content hash goes in the URL, so a changed file gets a new address and can be cached for a year
+  eleventyConfig.addFilter("hashed", function (url) {
+    const sources = ASSET_SOURCES[url] ?? [path.join("src", url)];
+    const hash = createHash("sha256");
+
+    sources.forEach((source) => hash.update(fs.readFileSync(source)));
+
+    return `${url}?v=${hash.digest("hex").slice(0, 8)}`;
   });
 
   eleventyConfig.addPassthroughCopy("src/robots.txt");

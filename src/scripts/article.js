@@ -49,34 +49,48 @@ initDiagrams()
   .finally(initLightbox);
 
 async function initDiagrams() {
-  if (!document.querySelector(DIAGRAMS)) {
+  const blocks = [...document.querySelectorAll(DIAGRAMS)];
+
+  if (!blocks.length) {
     return;
   }
 
-  // ? Labels are measured once, with a fallback font they would be cut when the real font arrives
-  await document.fonts.ready;
-  const { default: mermaid } =
-    await import("/scripts/mermaid/mermaid.esm.min.mjs");
-  const font = getComputedStyle(document.body)
-    .getPropertyValue("--kd-font-secondary")
-    .trim();
+  try {
+    // ? Labels are measured once, with a fallback font they would be cut when the real font arrives
+    await document.fonts.ready;
+    // ? The versioned URL comes from the page, so a Mermaid upgrade gets a new address
+    const { default: mermaid } = await import(
+      document.querySelector("script[data-mermaid]").dataset.mermaid
+    );
+    const font = getComputedStyle(document.body)
+      .getPropertyValue("--kd-font-secondary")
+      .trim();
 
-  // ! Configure right after the import, Mermaid draws with its defaults on page load otherwise
-  mermaid.initialize({
-    startOnLoad: false,
-    securityLevel: "strict",
-    theme: "base",
-    fontFamily: font || "sans-serif",
-    // ? SVG text is measured where it is drawn, HTML labels came out narrower than their text
-    htmlLabels: false,
-    flowchart: { htmlLabels: false, wrappingWidth: 260, padding: 16 },
-    themeCSS: DIAGRAM_CSS,
-  });
-  await mermaid.run({ querySelector: DIAGRAMS });
+    // ! Configure right after the import, Mermaid draws with its defaults on page load otherwise
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      theme: "base",
+      fontFamily: font || "sans-serif",
+      // ? SVG text is measured where it is drawn, HTML labels came out narrower than their text
+      htmlLabels: false,
+      flowchart: { htmlLabels: false, wrappingWidth: 260, padding: 16 },
+      themeCSS: DIAGRAM_CSS,
+    });
+    await mermaid.run({ querySelector: DIAGRAMS });
+  } finally {
+    // ! A diagram that was not drawn shows its source, instead of the empty space kept for the drawing
+    blocks
+      .filter((block) => !block.querySelector("svg"))
+      .forEach((block) => block.setAttribute("data-failed", ""));
+  }
 }
 
 function initLightbox() {
-  const targets = [...document.querySelectorAll(ZOOMABLE)];
+  // ? A diagram that failed to draw is text, there is nothing to enlarge
+  const targets = [...document.querySelectorAll(ZOOMABLE)].filter(
+    (target) => target.tagName === "IMG" || target.querySelector("svg"),
+  );
 
   if (!targets.length) {
     return;

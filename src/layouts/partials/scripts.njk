@@ -1,12 +1,12 @@
 <script type="module">
-  import { reveal } from "/scripts/kostad-brand.min.js";
+  import { reveal } from "{{ '/vendor/kostad-brand/kostad-brand.min.js' | hashed }}";
 
   reveal();
 </script>
 {% if page.url === "/" %}
-  <script src="/scripts/home.js"></script>
+  <script src="{{ '/scripts/home.js' | hashed }}"></script>
 {% endif %}
 {% if page.url === "/archive.html" %}
-  <script src="/scripts/archive.js"></script>
+  <script src="{{ '/scripts/archive.js' | hashed }}"></script>
 {% endif %}
-<script src="/scripts/main.js"></script>
+<script src="{{ '/scripts/main.js' | hashed }}"></script>

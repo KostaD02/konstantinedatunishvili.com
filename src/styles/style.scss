@@ -91,6 +91,12 @@ summary,
     }
   }
 
+  // ? The source, shown without JavaScript or when drawing fails, reads like a code block
+  pre.mermaid:not([data-processed]) {
+    padding: var(--kd-space-3);
+    text-align: start;
+  }
+
   svg {
     max-width: 100%;
     height: auto;
@@ -104,8 +110,8 @@ summary,
   }
 }
 
-// ? Hide the source only while a script is about to draw it, without JavaScript it stays readable
-.kd-js .kd-diagram pre.mermaid:not([data-processed]) {
+// ? Hide the source only while a script is about to draw it, without JavaScript or on failure it stays readable
+.kd-js .kd-diagram pre.mermaid:not([data-processed], [data-failed]) {
   min-height: 12rem;
   visibility: hidden;
 }

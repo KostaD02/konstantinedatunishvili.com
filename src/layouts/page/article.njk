@@ -22,4 +22,8 @@ schemaType: "BlogPosting"
     {{ content | safe }}
   </article>
 </section>
-<script type="module" src="/scripts/article.js"></script>
+<script
+  type="module"
+  src="{{ '/scripts/article.js' | hashed }}"
+  data-mermaid="{{ '/vendor/mermaid/mermaid.esm.min.mjs' | hashed }}">
+</script>
