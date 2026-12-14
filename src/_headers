@@ -25,3 +25,9 @@
 
 /assets/files/resume.cls
   X-Robots-Tag: noindex
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
