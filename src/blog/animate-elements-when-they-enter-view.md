@@ -22,7 +22,7 @@ combined with [`view()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Refere
 In this article, you'll learn what `animation-timeline: view()` is, how it works and how to use it safely in real projects.
 
 > **TL;DR**: `animation-timeline: view()` lets CSS animations respond to scroll position and element visibility, no JavaScript,
-> no [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API), no pain. **Keep in mind** it's not fully supported in every browser. Only [Firefox](https://firefox.com) is missing this feature (User must explicitly set preference to true).
+> no [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API), no pain. It works in all major browsers, [Firefox](https://firefox.com) included since version 159.
 > See full [browser compatibility](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline/view#browser_compatibility) before using it.
 
 ## What is animation-timeline?
@@ -169,14 +169,14 @@ div.fancy-element {
 
 ## Browser support
 
-`animation-timeline` and `view()` are modern CSS features.
-Support is improving, but not universal.
+`animation-timeline` and `view()` work in all major browsers.
+Since October 2026 they are [Baseline](https://web.dev/baseline) "newly available":
 
-As of now:
+- Chrome and Edge: since version 115
+- Safari: since version 26.0
+- Firefox: since version 159, before that it was behind a preference
 
-- Chromium-based browsers: supported
-- Safari: partial / evolving
-- Firefox: behind a flag or not yet fully supported
+Older browser versions still don't support it, so keep the fallback below.
 
 ## Safe fallback strategy
 
