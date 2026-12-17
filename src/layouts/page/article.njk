@@ -22,8 +22,11 @@ schemaType: "BlogPosting"
     {{ content | safe }}
   </article>
 </section>
-<script
-  type="module"
-  src="{{ '/scripts/article.js' | hashed }}"
-  data-mermaid="{{ '/vendor/mermaid/mermaid.esm.min.mjs' | hashed }}">
+<script type="module">
+  import { diagrams } from "{{ '/vendor/kostad-brand/kostad-brand-diagrams.min.js' | hashed }}";
+  import { lightbox } from "{{ '/vendor/kostad-brand/kostad-brand-lightbox.min.js' | hashed }}";
+
+  diagrams(() => import("{{ '/vendor/mermaid/mermaid.esm.min.mjs' | hashed }}"))
+    .catch((error) => console.error("Diagrams could not be drawn", error))
+    .finally(() => lightbox());
 </script>

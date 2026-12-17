@@ -20,10 +20,19 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/scripts");
-  eleventyConfig.addPassthroughCopy({
-    "node_modules/@kostad/brand/dist/kostad-brand.min.js":
-      "vendor/kostad-brand/kostad-brand.min.js",
-  });
+  // * One file per feature, a page only downloads the ones it imports
+  const BRAND_SCRIPTS = ["reveal", "diagrams", "lightbox"].map(
+    (feature) => `kostad-brand-${feature}.min.js`,
+  );
+
+  eleventyConfig.addPassthroughCopy(
+    Object.fromEntries(
+      BRAND_SCRIPTS.map((file) => [
+        `node_modules/@kostad/brand/dist/${file}`,
+        `vendor/kostad-brand/${file}`,
+      ]),
+    ),
+  );
 
   // * Only the entry and its chunks, a page downloads just the chunks its diagram types need
   eleventyConfig.addPassthroughCopy({
@@ -35,9 +44,12 @@ module.exports = function (eleventyConfig) {
 
   // ! Every file that changes an output must be listed here, a missing one leaves readers on a stale copy for a year
   const ASSET_SOURCES = {
-    "/vendor/kostad-brand/kostad-brand.min.js": [
-      "node_modules/@kostad/brand/dist/kostad-brand.min.js",
-    ],
+    ...Object.fromEntries(
+      BRAND_SCRIPTS.map((file) => [
+        `/vendor/kostad-brand/${file}`,
+        [`node_modules/@kostad/brand/dist/${file}`],
+      ]),
+    ),
     "/vendor/mermaid/mermaid.esm.min.mjs": [
       "node_modules/mermaid/dist/mermaid.esm.min.mjs",
     ],

@@ -9,7 +9,7 @@ permalink: "archive.html"
   <div class="kd-d-flex kd-items-center kd-justify-between kd-gap-3">
     <h1 class="kd-fw-medium">Archive</h1>
     <div class="kd-d-flex kd-gap-1" role="group" aria-label="Archive view">
-      <button type="button" class="kd-icon-link kd-view-switch" aria-label="Table view" aria-pressed="true" aria-controls="archive-table" data-archive-view="table">
+      <button type="button" class="kd-icon-link" aria-label="Table view" aria-pressed="true" aria-controls="archive-table" data-archive-view="table">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="8" y1="6" x2="21" y2="6"></line>
           <line x1="8" y1="12" x2="21" y2="12"></line>
@@ -19,7 +19,7 @@ permalink: "archive.html"
           <line x1="3" y1="18" x2="3.01" y2="18"></line>
         </svg>
       </button>
-      <button type="button" class="kd-icon-link kd-view-switch" aria-label="Grid view" aria-pressed="false" aria-controls="archive-grid" data-archive-view="grid">
+      <button type="button" class="kd-icon-link" aria-label="Grid view" aria-pressed="false" aria-controls="archive-grid" data-archive-view="grid">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="7" height="7"></rect>
           <rect x="14" y="3" width="7" height="7"></rect>
@@ -74,7 +74,7 @@ permalink: "archive.html"
   </div>
   <div class="kd-grid-auto" id="archive-grid" style="--kd-grid-min: min(300px, 100%); display: none;">
     {% for project in projects | sort(attribute='year', true) %}
-      <article class="kd-card kd-card--lift kd-archive-card">
+      <article class="kd-card kd-card--lift">
         <div class="kd-card__header kd-items-center">
           <h2 class="kd-card__title kd-fs-xl kd-m-0">{{ project.name }}</h2>
           {% if project.url %}
