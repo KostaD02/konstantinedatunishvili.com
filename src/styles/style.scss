@@ -1,1 +1,11 @@
 @use "@kostad/brand/scss/main";
+
+// TODO: move to brand
+
+.kd-diagram pre.mermaid[data-processed] svg {
+  margin: auto;
+}
+
+code {
+  text-transform: initial;
+}

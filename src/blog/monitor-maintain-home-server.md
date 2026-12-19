@@ -310,7 +310,7 @@ Silence can also mean that the monitoring itself is broken. That is why I also g
 
 > **Keep in mind**: the scripts on the host never send anything themselves. n8n comes and reads the files. A script that died can not tell you that it died, but a file that stopped changing is easy to notice.
 
-All of this needs n8n, and we do not have it yet. We will self-host it in the next part and then build this monitoring step by step later in the series.
+All of this needs n8n, and we do not have it yet. We will self-host it in one of the next parts and then build this monitoring step by step later in the series.
 
 ## Maintenance
 
@@ -363,6 +363,6 @@ In this guide, we covered how to see what the server is doing and how to keep it
 - **Data Layer**: the backup `STATUS` file answers if last night's backup is really there.
 - **Maintenance Layer**: containers are updated on purpose, and the old images are cleaned up after that.
 
-The server is not a "Black Box" anymore. In the next part we will put it to work and self-host n8n. For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
+The server is not a "Black Box" anymore. In the next part we will move the keys and tokens out of our Compose files: [How to keep secrets out of your Docker Compose files](/blog/docker-compose-env-file/). For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
 
 Have fun!
