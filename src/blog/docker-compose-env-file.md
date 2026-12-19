@@ -199,7 +199,7 @@ Edit the `.env` file and run:
 docker compose up -d
 ```
 
-Compose notices that the finished file is different and creates the container again. You should see `Container homarr Recreated`.
+Compose notices that the finished file is different and creates the container again. You should see `Recreated` next to the name of the container.
 
 > **Be careful**: `docker compose restart` is not enough. It starts the same container again, with the values it was created with, and your change is ignored.
 
