@@ -261,6 +261,6 @@ In this guide, we covered how to move secrets and personal values out of the Com
 - **Safe Sharing**: git ignores `.env`, and `.env.example` shows which names a stack needs.
 - **Controlled Changes**: `docker compose config` shows the result and `docker compose up -d` applies it.
 
-In the next part we will put the server to work and self-host n8n. For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
+In the next part we will put the server to work: [How to self-host n8n on a home server](/blog/n8n-home-server-setup/). For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
 
 Have fun!
