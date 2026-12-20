@@ -21,7 +21,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/scripts");
   // * One file per feature, a page only downloads the ones it imports
-  const BRAND_SCRIPTS = ["reveal", "diagrams", "lightbox"].map(
+  const BRAND_SCRIPTS = ["reveal", "diagrams", "lightbox", "code-copy"].map(
     (feature) => `kostad-brand-${feature}.min.js`,
   );
 
