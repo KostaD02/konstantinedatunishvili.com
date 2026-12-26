@@ -30,20 +30,20 @@ schemaType: "BlogPosting"
     {{ content | safe }}
   </article>
   {%- if part %}
-  <nav class="kd-d-flex kd-flex-wrap kd-justify-between kd-gap-5 kd-mt-7" aria-label="Parts of {{ part.series.title }}">
+  <nav class="kd-d-flex kd-justify-between kd-gap-5 kd-mt-6" aria-label="Parts of {{ part.series.title }}">
     {%- if part.previous %}
-    <p class="kd-d-flex kd-flex-column kd-gap-1 kd-m-0">
+    <p class="kd-d-flex kd-flex-column kd-gap-1 kd-m-0 kd-w-50 kd-items-start">
       <span class="kd-fs-xs kd-text-muted">Previous part</span>
       <a class="kd-link" href="{{ part.previous.url }}" rel="prev">{{ part.previous.data.title }}</a>
     </p>
     {%- endif %}
     {%- if part.next %}
-    <p class="kd-d-flex kd-flex-column kd-gap-1 kd-m-0 kd-ml-auto kd-text-end">
+    <p class="kd-d-flex kd-flex-column kd-gap-1 kd-m-0 kd-ml-auto kd-text-end kd-w-50 kd-items-end">
       <span class="kd-fs-xs kd-text-muted">Next part</span>
       <a class="kd-link" href="{{ part.next.url }}" rel="next">{{ part.next.data.title }}</a>
     </p>
     {%- else %}
-    <p class="kd-d-flex kd-flex-column kd-gap-1 kd-m-0 kd-ml-auto kd-text-end">
+    <p class="kd-d-flex kd-flex-column kd-gap-1 kd-m-0 kd-ml-auto kd-text-end kd-w-50 kd-items-end">
       <span class="kd-fs-xs kd-text-muted">This is the latest part</span>
       <a class="kd-link" href="{{ part.series.url }}">See the full series</a>
     </p>
