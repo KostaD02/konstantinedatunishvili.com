@@ -6,9 +6,10 @@ const markdownIt = require("markdown-it");
 const markdownAnchor = require("markdown-it-anchor");
 const markdownItHighlight = require("markdown-it-highlightjs");
 const { listPages } = require("./scripts/pagination");
+const seriesList = require("./src/_data/seriesList.json");
 
 // ? Collections built below, they are not blog tags and must stay out of the tag navigation
-const GENERATED_COLLECTIONS = ["blogPages", "tagPages"];
+const GENERATED_COLLECTIONS = ["blogPages", "tagPages", "seriesPages"];
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(eleventySass, {
@@ -75,6 +76,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/sitemap.xml");
   eleventyConfig.addPassthroughCopy("src/_redirects");
   eleventyConfig.addPassthroughCopy("src/_headers");
+  eleventyConfig.addPassthroughCopy({ "src/assets/icons/favicon.ico": "favicon.ico" });
 
   // * Listing pages are chunked here so the blog and every tag share one page size and one link set
   eleventyConfig.addCollection("blogPages", function (collectionApi) {
@@ -94,6 +96,39 @@ module.exports = function (eleventyConfig) {
         { tag },
       ),
     );
+  });
+
+  // * Part numbers come from the date order of the posts, never from the posts themselves
+  eleventyConfig.addCollection("seriesPages", function (collectionApi) {
+    const posts = collectionApi.getFilteredByTag("post");
+    const unknown = posts.find(
+      (post) => post.data.series && !seriesList.some((series) => series.slug === post.data.series),
+    );
+
+    if (unknown) {
+      throw new Error(`${unknown.inputPath}: series "${unknown.data.series}" is not in seriesList.json`);
+    }
+
+    return seriesList.map((series) => ({
+      ...series,
+      url: `/series/${series.slug}`,
+      posts: posts.filter((post) => post.data.series === series.slug),
+    }));
+  });
+
+  eleventyConfig.addFilter("seriesPart", function (seriesPages = [], url) {
+    for (const series of seriesPages) {
+      const index = series.posts.findIndex((post) => post.url === url);
+
+      if (index !== -1) {
+        return {
+          series,
+          number: index + 1,
+          previous: series.posts[index - 1],
+          next: series.posts[index + 1],
+        };
+      }
+    }
   });
 
   eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);

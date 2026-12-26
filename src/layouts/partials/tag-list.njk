@@ -1,4 +1,4 @@
-<nav aria-label="Blog tags">
+<nav class="kd-mt-4 kd-mb-5" aria-label="Blog tags">
   <ul class="kd-list-plain kd-d-flex kd-flex-wrap kd-items-center kd-gap-3">
     {% set activeTag = page.url | parseUrlLastSegment %}
     {%- for tag in collections | tagNavigationList -%}
@@ -11,5 +11,6 @@
         {% endif %}
       </li>
     {%- endfor -%}
+    <li><a href="/series" class="kd-link">Series</a></li>
   </ul>
 </nav>

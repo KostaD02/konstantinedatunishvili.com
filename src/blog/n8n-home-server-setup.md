@@ -5,13 +5,13 @@ description: Run n8n with Docker Compose on your own server, let it use Docker t
 image: "/assets/images/n8n-home-server-setup.png"
 imageAlt: n8n logo
 date: 2026-12-20
+series: self-hosting
 chips: ["Self-host", "n8n", "Docker"]
 tags:
   - post
   - self-host
 ---
 
-This is the eleventh part of the [self-hosting series](/tags/self-host).
 In the [previous part](/blog/docker-compose-env-file/) we moved our secrets into `.env` files. The server is now backed up, monitored and tidy, and so far it has mostly been waiting for us. It is time to put it to work.
 
 In this article, you will learn how to self-host [n8n](https://n8n.io/), a workflow automation tool, how to let it run commands on the server and how to open it to the internet without leaving the door open.

@@ -5,13 +5,13 @@ description: Move Docker's data to the data drive, keep container logs from eati
 image: "/assets/images/docker-home-server-setup.png"
 imageAlt: Container illustration
 date: 2026-12-09
+series: self-hosting
 chips: ["Self-host", "Docker", "Linux"]
 tags:
   - post
   - self-host
 ---
 
-This is the fifth part of the [self-hosting series](/tags/self-host).
 Now that the OS is breathing and the storage is mounted, it is time to set up the core of this setup: [Docker](https://www.docker.com/). Containerizing services ensures that configuration remains isolated and the host system stays clean.
 
 We already installed Docker in the [second part](/blog/install-arch-linux-home-server/), and in the [previous part](/blog/home-server-storage/) we mounted the data drive. In this article, you will learn how to make Docker use that drive, how to prevent logs from consuming the entire root partition, and how to lay out the folders and the network that every later stack will use.

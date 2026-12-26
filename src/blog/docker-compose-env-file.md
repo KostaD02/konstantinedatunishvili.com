@@ -5,13 +5,13 @@ description: Move keys, tokens and passwords from docker-compose.yml into a .env
 image: "/assets/images/docker-compose-env-file.png"
 imageAlt: File with a key illustration
 date: 2026-12-19
+series: self-hosting
 chips: ["Self-host", "Docker"]
 tags:
   - post
   - self-host
 ---
 
-This is the tenth part of the [self-hosting series](/tags/self-host).
 In the [previous part](/blog/monitor-maintain-home-server/) we learned how to watch the server and keep it healthy. Before we deploy bigger apps, there is one thing to clean up. The Homarr key from the [sixth part](/blog/first-self-hosted-services/) and the tunnel token from the [seventh part](/blog/cloudflare-tunnel-home-server/) are written right inside our `docker-compose.yml` files.
 
 In this article, you will learn what a `.env` file is, how [Docker Compose](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) reads it and how to move your secrets and other personal values out of the Compose files.

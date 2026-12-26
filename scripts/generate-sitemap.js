@@ -2,18 +2,29 @@ const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { listPages } = require("./pagination");
+const seriesList = require("../src/_data/seriesList.json");
 
 const BASE_URL = "https://konstantinedatunishvili.com";
 const REPO_DIR = path.join(__dirname, "..");
 const SRC_DIR = path.join(REPO_DIR, "src");
-const GIT_OPTIONS = { cwd: REPO_DIR, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] };
+const GIT_OPTIONS = {
+  cwd: REPO_DIR,
+  encoding: "utf-8",
+  stdio: ["ignore", "pipe", "ignore"],
+};
 
 const routesMap = new Map();
 
 // ! A shallow clone dates every file to HEAD, so lastmod is dropped rather than stamped with the deploy date
 const hasFullHistory = (() => {
   try {
-    return execFileSync("git", ["rev-parse", "--is-shallow-repository"], GIT_OPTIONS).trim() === "false";
+    return (
+      execFileSync(
+        "git",
+        ["rev-parse", "--is-shallow-repository"],
+        GIT_OPTIONS,
+      ).trim() === "false"
+    );
   } catch {
     return false;
   }
@@ -29,7 +40,11 @@ function lastCommitDate(files) {
 
   for (const file of files) {
     try {
-      const date = execFileSync("git", ["log", "-1", "--format=%cs", "--", file], GIT_OPTIONS).trim();
+      const date = execFileSync(
+        "git",
+        ["log", "-1", "--format=%cs", "--", file],
+        GIT_OPTIONS,
+      ).trim();
 
       if (date > newest) {
         newest = date;
@@ -59,7 +74,9 @@ routesMap.set("/", {
 
 routesMap.set("/assets/files/resume.pdf", {
   priority: 0.7,
-  lastMod: lastCommitDate([path.join(SRC_DIR, "assets", "files", "resume.pdf")]),
+  lastMod: lastCommitDate([
+    path.join(SRC_DIR, "assets", "files", "resume.pdf"),
+  ]),
 });
 
 routesMap.set("/blog", {
@@ -84,6 +101,7 @@ function fillArticlesRoutes() {
   const articleFiles = fs.readdirSync(articlesDir);
   let newestArticle = "";
   const articles = [];
+  const newestInSeries = {};
 
   for (const file of articleFiles) {
     if (path.extname(file) === ".md") {
@@ -101,15 +119,33 @@ function fillArticlesRoutes() {
       if (lastMod > newestArticle) {
         newestArticle = lastMod;
       }
+
+      const series = fileContent.match(/^series:\s*["']?([\w-]+)/m)?.[1];
+
+      if (series && lastMod > (newestInSeries[series] ?? "")) {
+        newestInSeries[series] = lastMod;
+      }
     }
   }
 
-  return { newestArticle, articles };
+  return { newestArticle, articles, newestInSeries };
 }
 
 async function main() {
-  const { newestArticle, articles } = fillArticlesRoutes();
+  const { newestArticle, articles, newestInSeries } = fillArticlesRoutes();
   routesMap.get("/blog").lastMod = newestArticle;
+
+  routesMap.set("/series", {
+    lastMod: Object.values(newestInSeries).sort().pop() ?? "",
+    priority: 0.7,
+  });
+
+  for (const series of seriesList) {
+    routesMap.set(`/series/${series.slug}`, {
+      lastMod: newestInSeries[series.slug] ?? "",
+      priority: 0.9,
+    });
+  }
 
   // * Page one is /blog itself, the rest are the paginated listing pages
   for (const page of listPages("/blog", articles).slice(1)) {
@@ -120,7 +156,13 @@ async function main() {
   }
 
   let content = "";
-  for (const [route, info] of routesMap) {
+
+  const routes = [...routesMap].sort(
+    ([routeA, a], [routeB, b]) =>
+      b.priority - a.priority || routeA.localeCompare(routeB),
+  );
+
+  for (const [route, info] of routes) {
     const lastMod = info.lastMod ? `<lastmod>${info.lastMod}</lastmod>` : "";
     content += `<url><loc>${BASE_URL}${route}</loc>${lastMod}<priority>${info.priority}</priority></url>`;
   }

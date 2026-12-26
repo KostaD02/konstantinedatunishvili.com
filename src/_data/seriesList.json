@@ -1,0 +1,9 @@
+[
+  {
+    "slug": "self-hosting",
+    "title": "Self-host a home server, step by step",
+    "description": "A step-by-step guide from an empty drive to Docker services you can reach from outside, with backups, monitoring and automation.",
+    "image": "/assets/images/self-hosting-series.png",
+    "imageAlt": "Self-hosting series illustration"
+  }
+]

@@ -5,13 +5,13 @@ description: BIOS power recovery, GRUB kernel parameters and systemd settings th
 image: "/assets/images/keep-home-server-running.png"
 imageAlt: Power button illustration
 date: 2026-12-07
+series: self-hosting
 chips: ["Self-host", "Linux", "systemd"]
 tags:
   - post
   - self-host
 ---
 
-This is the third part of the [self-hosting series](/tags/self-host).
 In the [previous part](/blog/install-arch-linux-home-server/) we installed Arch Linux and connected to the server over SSH. The problem is that a fresh install still behaves like a desktop. It goes to sleep when nobody touches it, it stays off after a power cut and it saves power on the network card.
 
 In this article, you will learn how to configure the BIOS, the kernel and [systemd](https://systemd.io/) so the server stays online 24/7 and comes back by itself after a power outage.

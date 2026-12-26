@@ -1,0 +1,41 @@
+---
+layout: "base.njk"
+pagination:
+  data: collections.seriesPages
+  size: 1
+  alias: seriesPage
+permalink: "series/{{ seriesPage.slug }}.html"
+eleventyComputed:
+  title: "{{ seriesPage.title }}"
+  description: "{{ seriesPage.description }}"
+  image: "{{ seriesPage.image }}"
+  imageAlt: "{{ seriesPage.imageAlt }}"
+---
+
+{%- set total = seriesPage.posts | length -%}
+<section class="kd-section kd-measure-xxxl">
+  <h1 class="kd-fw-medium kd-mb-4">{{ seriesPage.title }}</h1>
+  <p class="kd-fs-lg kd-mb-4">{{ seriesPage.description }}</p>
+  <p class="kd-fs-lg kd-text-muted">
+    {{ total }} part{% if total !== 1 %}s{% endif %} so far
+    {%- if total > 1 %}, <a class="kd-link" href="#part-{{ total }}">jump to the latest part</a>{% endif %}
+  </p>
+  <ol class="kd-list-plain kd-d-flex kd-flex-column kd-gap-5 kd-mt-5" aria-label="Every part in reading order">
+    {%- for post in seriesPage.posts %}
+    <li id="part-{{ loop.index }}">
+      <article class="kd-teaser">
+        <a href="{{ post.url }}" class="kd-link kd-teaser__title">
+          <h2>Part {{ loop.index }}: {{ post.data.title }}</h2>
+        </a>
+        <p class="kd-teaser__text">{{ post.data.description }}</p>
+        {%- if loop.last %}
+        <div class="kd-teaser__tags">
+          <span class="kd-chip kd-chip--accent kd-chip--pill">Latest</span>
+        </div>
+        {%- endif %}
+        <time class="kd-teaser__meta" datetime="{{ post.date | isoDate }}">{{ post.date | blogDate }}</time>
+      </article>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>

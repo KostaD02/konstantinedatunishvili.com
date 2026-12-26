@@ -5,13 +5,13 @@ description: See what a home server is doing with a few commands and Glances, ca
 image: "/assets/images/monitor-maintain-home-server.png"
 imageAlt: Activity monitor illustration
 date: 2026-12-13
+series: self-hosting
 chips: ["Self-host", "Monitoring", "Docker"]
 tags:
   - post
   - self-host
 ---
 
-This is the ninth part of the [self-hosting series](/tags/self-host).
 In the [previous part](/blog/home-server-backups/) we made sure our data survives a dead disk. We built an "Immortal" node in the [third part](/blog/keep-home-server-running/), but immortal does not mean healthy. The server now runs on its own, so you can easily forget about it until something breaks.
 
 In this article, you will learn how to see what the server is doing (observability) and how to keep it healthy over time (maintainability).

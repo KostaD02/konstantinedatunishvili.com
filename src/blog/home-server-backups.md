@@ -5,13 +5,13 @@ description: Back up a Docker home server to a second disk with database dumps, 
 image: "/assets/images/home-server-backups.png"
 imageAlt: Backup illustration
 date: 2026-12-12
+series: self-hosting
 chips: ["Self-host", "Backup", "Linux"]
 tags:
   - post
   - self-host
 ---
 
-This is the eighth part of the [self-hosting series](/tags/self-host).
 In the [previous part](/blog/cloudflare-tunnel-home-server/) we opened a service to the internet. Now it is time to protect the data behind it.
 
 In this article, you will learn how to implement a backup strategy that is **verified by restore**, not by exit code. It combines **engine-level database dumps**, **SQLite online snapshots** and **hardlinked rsync sets** on a **separate physical disk**, scheduled by **systemd**. Every run either produces a complete set and promotes it to `latest`, or moves itself aside as `FAILED_*` so a half backup can never be mistaken for a real one.

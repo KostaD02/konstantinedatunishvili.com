@@ -5,13 +5,13 @@ description: Set up a self-hosted pull request reviewer. A GitHub webhook wakes 
 image: "/assets/images/n8n-auto-pr-review.png"
 imageAlt: n8n and GitHub logos
 date: 2026-12-21
+series: self-hosting
 chips: ["Self-host", "n8n", "AI"]
 tags:
   - post
   - self-host
 ---
 
-This is the twelfth part of the [self-hosting series](/tags/self-host).
 In the [previous part](/blog/n8n-home-server-setup/) we self-hosted n8n. Now it is time to give it a real job. Every pull request deserves a second pair of eyes, and at 3 AM mine are closed.
 
 In this article, you will learn how to connect a GitHub webhook to n8n, how n8n starts [Claude Code](https://code.claude.com/docs/en/overview) inside a container and how that turns into a first review on the pull request, with inline comments, before a person looks at it.

@@ -5,13 +5,13 @@ description: Publish a self-hosted service on your own domain with a Cloudflare 
 image: "/assets/images/cloudflare-tunnel-home-server.png"
 imageAlt: Cloud tunnel illustration
 date: 2026-12-11
+series: self-hosting
 chips: ["Self-host", "Cloudflare", "Docker"]
 tags:
   - post
   - self-host
 ---
 
-This is the seventh part of the [self-hosting series](/tags/self-host).
 In the [previous part](/blog/first-self-hosted-services/) we deployed Homarr and MicroBin. Our stacks are running, but they only answer on the LAN. Now it is time to open one of them to the internet. We are going to do it **without forwarding a single port** on your router.
 
 In this article, you will learn what a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) is, how to run it as one more stack, how to publish a service on your own domain and how to put a login in front of it.

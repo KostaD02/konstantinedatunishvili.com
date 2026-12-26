@@ -1,7 +1,7 @@
 ---
 layout: "article.njk"
 title: Animate elements when they enter view
-description: How to use the CSS animation-timeline view() function.
+description: "Animate elements as they scroll into view with pure CSS: animation-timeline: view(), animation-range and a safe @supports fallback."
 image: "/assets/images/css-animation-timeline.png"
 imageAlt: CSS animation timeline view illustration
 date: 2026-01-02
@@ -11,13 +11,13 @@ tags:
   - web
 ---
 
-Scroll based animations have traditionally required [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript),
+Scroll-based animations have traditionally required [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript),
 [observers](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) or third-party libraries ([AOS](https://github.com/michalsnik/aos) was my favorite one).
 With modern CSS, that's finally changing.
 
 The new [`animation-timeline`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline) property,
-combined with [`view()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline/view) function, allows you to trigger animations
-**based on an elements visibility in the viewport**, using **pure CSS**.
+combined with the [`view()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline/view) function, allows you to trigger animations
+**based on an element's visibility in the viewport**, using **pure CSS**.
 
 In this article, you'll learn what `animation-timeline: view()` is, how it works and how to use it safely in real projects.
 
@@ -32,7 +32,7 @@ They start when the element is rendered and run for a fixed duration (or infinit
 
 `animation-timeline` changes that concept entirely.
 
-Instead of time, animation can now be driven by **scroll progress** or **view progress**.
+Instead of time, an animation can now be driven by **scroll progress** or **view progress**.
 One of the most useful timelines is `view()`.
 
 ```css
@@ -60,16 +60,16 @@ element fully visible    → animation: 50%
 element leaves viewport  → animation: 100%
 ```
 
-This makes perfect animations for:
+This makes it perfect for:
 
-- Scroll based animations.
+- Scroll-based animations.
 - Fade in effects.
 - Slide-in animations.
-- Selection reveals.
+- Section reveals.
 
 ## Example
 
-Lets create simple scroll driven animation:
+Let's create a simple scroll-driven animation:
 
 ```html
 <main>
@@ -125,13 +125,13 @@ div.fancy-element {
 }
 ```
 
-When `div.fancy-element` enter in the viewport, the animation starts progressing. As you as scroll animation advances.
+When `div.fancy-element` enters the viewport, the animation starts. It advances as you scroll.
 
 ## Controlling when the animation starts and ends
 
 By default, `view()` uses the full visibility range, but you can adjust it using [`animation-range`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-range).
 
-Let's modify animation example a little bit:
+Let's modify the animation example a little:
 
 ```css
 div.fancy-element {
@@ -154,8 +154,8 @@ This gives you precise control without turning your CSS into a math problem.
 
 - `entry` - when the element enters the viewport.
 - `exit` - when it leaves.
-- `cover` - when it fully covers the viewport.
-- `contain` - when fully inside the viewport.
+- `cover` - the full range, from the moment the element's start edge enters the viewport until its end edge has fully left.
+- `contain` - the range where the element is fully inside the viewport, or fully covers it when it is larger than the viewport.
 
 Another example:
 
@@ -201,11 +201,28 @@ div.fancy-element {
 Old browsers see content normally.
 Modern browsers get the fancy stuff.
 
+## Respect reduced motion
+
+Some people turn on reduced motion in their system settings.
+For them, switch the animation off and show the element as it is:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  div.fancy-element {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+```
+
+Put it after the `@supports` block, so it wins over the animation.
+
 ## Summary
 
-In this guide, we covered what is `animation-timeline` and how to use it.
+In this guide, we covered what `animation-timeline` is and how to use it.
 
-You can check simple example hosted [here](https://kostad02.github.io/blog-examples/animate-elements-when-they-enter-view/simple/)
+You can check a simple example hosted [here](https://kostad02.github.io/blog-examples/animate-elements-when-they-enter-view/simple/)
 and a slightly fancier one [here](https://kostad02.github.io/blog-examples/animate-elements-when-they-enter-view/)!
 
 Have fun!

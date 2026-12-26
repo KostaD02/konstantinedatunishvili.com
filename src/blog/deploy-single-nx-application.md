@@ -1,7 +1,7 @@
 ---
 layout: "article.njk"
-title: How to deploy single Nx application
-description: How to deploy your nx app with Firebase hosting.
+title: How to deploy a single Nx app to Firebase Hosting
+description: Build a standalone Nx Angular app and deploy it to Firebase Hosting, with GitHub Actions deploying every merge and a preview for every pull request.
 image: "/assets/images/deploy-single-nx-application.png"
 imageAlt: Nx, Firebase
 date: 2025-05-12

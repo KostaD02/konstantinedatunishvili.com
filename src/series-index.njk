@@ -1,0 +1,31 @@
+---
+layout: "base.njk"
+title: "Series"
+description: "Step-by-step guides that build on each other, every part in reading order."
+permalink: "series.html"
+---
+
+<section class="kd-section kd-measure-xxxl">
+  <h1 class="kd-fw-medium kd-mb-4">Series</h1>
+  <p class="kd-fs-lg">Step-by-step guides that build on each other. Start with part 1 and read them in order.</p>
+  <ul class="kd-list-plain kd-d-flex kd-flex-column kd-gap-5 kd-mt-5">
+    {%- for series in collections.seriesPages %}
+    {%- set total = series.posts | length %}
+    {%- if total %}
+    <li>
+      <article class="kd-teaser">
+        <a href="{{ series.url }}" class="kd-link kd-teaser__title">
+          <h2>{{ series.title }}</h2>
+        </a>
+        <p class="kd-teaser__text">{{ series.description }}</p>
+        <p class="kd-teaser__meta kd-m-0">
+          {{ total }} part{% if total !== 1 %}s{% endif %} so far,
+          <a class="kd-link" href="{{ (series.posts | first).url }}">start with part 1</a>
+          {%- if total > 1 %} or <a class="kd-link" href="{{ (series.posts | last).url }}">read the latest part</a>{% endif %}
+        </p>
+      </article>
+    </li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+</section>

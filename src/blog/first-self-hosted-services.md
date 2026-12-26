@@ -5,13 +5,13 @@ description: Deploy a dashboard and a pastebin with Docker Compose, and learn th
 image: "/assets/images/first-self-hosted-services.png"
 imageAlt: Dashboard illustration
 date: 2026-12-10
+series: self-hosting
 chips: ["Self-host", "Docker"]
 tags:
   - post
   - self-host
 ---
 
-This is the sixth part of the [self-hosting series](/tags/self-host).
 With the Docker engine optimized and the directory structure ready from the [previous part](/blog/docker-home-server-setup/), we will deploy our first two services. [Homarr](https://homarr.dev/) (dashboard) will serve as our central command center, and [MicroBin](https://microbin.eu/) will provide a self-hosted "pastebin" for quick data sharing.
 
 In this article, you will learn how to deploy a service with [Docker Compose](https://docs.docker.com/compose/), step by step, and how to repeat the same process for anything else you want to host.

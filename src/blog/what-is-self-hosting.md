@@ -5,6 +5,7 @@ description: What self-hosting means, what it really costs and what you need to 
 image: "/assets/images/what-is-self-hosting.png"
 imageAlt: Home server illustration
 date: 2026-12-05
+series: self-hosting
 chips: ["Self-host", "Docker", "Linux"]
 tags:
   - post
@@ -88,7 +89,7 @@ The whole series follows one setup, the same one I run at home:
 
 > **Keep in mind** I use Arch Linux, but the ideas carry over to any Linux distribution. Only the package commands change.
 
-The series goes step by step: installing the system, keeping it online, storage, Docker, the first services, remote access, backups and automation with n8n. You can find every published part under the [self-host](/tags/self-host) tag.
+The series goes step by step: installing the system, keeping it online, storage, Docker, the first services, remote access, backups and automation with n8n. You can find every published part, in reading order, on the [series page](/series/self-hosting).
 
 ## Is it for you?
 

@@ -1,7 +1,7 @@
 ---
 layout: "article.njk"
-title: How to Dockerize Nx monorepo with Angular and Nest
-description: How to efficiently Dockerize an Nx monorepo containing Angular and NestJs or any app.
+title: How to Dockerize an Nx monorepo with Angular and NestJS
+description: Build the Angular and NestJS apps of an Nx monorepo outside Docker, copy the output into Node and Nginx images and run them together with Docker Compose.
 image: "/assets/images/dockerize-nx-angular-nest.png"
 imageAlt: Nx, Docker, Angular, and Nest logos
 date: 2025-03-14

@@ -5,13 +5,13 @@ description: A clean Arch Linux install with archinstall, a static IP and SSH ac
 image: "/assets/images/install-arch-linux-home-server.png"
 imageAlt: Arch Linux and Docker logos
 date: 2026-12-06
+series: self-hosting
 chips: ["Self-host", "Arch Linux", "Docker"]
 tags:
   - post
   - self-host
 ---
 
-This is the second part of the [self-hosting series](/tags/self-host).
 In the [first part](/blog/what-is-self-hosting/) we covered what self-hosting is and what you need to start.
 Now the machine needs an operating system.
 

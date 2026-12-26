@@ -5,13 +5,13 @@ description: Partition, format and permanently mount a second drive on a home se
 image: "/assets/images/home-server-storage.png"
 imageAlt: Storage illustration
 date: 2026-12-08
+series: self-hosting
 chips: ["Self-host", "Linux", "Storage"]
 tags:
   - post
   - self-host
 ---
 
-This is the fourth part of the [self-hosting series](/tags/self-host).
 In the [previous part](/blog/keep-home-server-running/) we made sure the server stays online 24/7. Now it needs space. The system lives on the SSD, but Docker volumes, backups and media need a drive of their own.
 
 In this article, you will learn how to partition, format and mount a second drive at `/mnt/data`, so it is there again after every reboot.
