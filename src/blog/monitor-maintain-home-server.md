@@ -363,6 +363,6 @@ In this guide, we covered how to see what the server is doing and how to keep it
 - **Data Layer**: the backup `STATUS` file answers if last night's backup is really there.
 - **Maintenance Layer**: containers are updated on purpose, and the old images are cleaned up after that.
 
-The server is not a "Black Box" anymore. In the next part we will move the keys and tokens out of our Compose files: [How to keep secrets out of your Docker Compose files](/blog/docker-compose-env-file/). For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
+The server is not a "Black Box" anymore. In the next part we will move the keys and tokens out of our Compose files: [How to keep secrets out of your Docker Compose files](/blog/docker-compose-env-file/). For reference, you can check my project in the [personal-lab repository](https://github.com/KostaD02/personal-lab).
 
 Have fun!

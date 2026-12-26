@@ -217,6 +217,6 @@ In this guide, we covered how to self-host n8n and open it safely. We have:
 - **Network Layer**: a route in the tunnel, a login in front of the editor and one open door for webhooks.
 - **Control Layer**: the Docker socket and the Execute Command node, so a workflow can act on the server.
 
-The server finally has something to do. In the next part we will give n8n its first real job: [How to set up an automatic pull request reviewer with n8n](/blog/n8n-auto-pr-review/). For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
+The server finally has something to do. In the next part we will give n8n its first real job: [How to set up an automatic pull request reviewer with n8n](/blog/n8n-auto-pr-review/). For reference, you can check my project in the [personal-lab repository](https://github.com/KostaD02/personal-lab).
 
 Have fun!

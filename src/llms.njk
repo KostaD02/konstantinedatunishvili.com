@@ -6,12 +6,13 @@ eleventyExcludeFromCollections: true
 
 > {{ consts.jobTitle }} building Angular and Nx applications, an educator and a tech enthusiast. This site has my projects and a blog with step-by-step guides written from day-to-day work.
 
-Every article below is a single page with a short description. Articles in the same section build on each other, oldest first.
+Every article below is a single page with a short description, oldest first in each section. Parts of a series build on each other and start with their part number.
 {%- for tag in collections | tagNavigationList %}{% if tag !== "all" %}
 
 ## {{ tag | capitalCase }}
 {% for post in collections[tag] %}
-- [{{ post.data.title | safe }}]({{ consts.site }}/blog/{{ post.page.fileSlug }}/): {{ post.data.description | safe }}
+{%- set part = collections.seriesPages | seriesPart(post.url) %}
+- [{% if part %}Part {{ part.number }}: {% endif %}{{ post.data.title | safe }}]({{ consts.site }}/blog/{{ post.page.fileSlug }}/): {{ post.data.description | safe }}
 {%- endfor %}
 {%- endif %}{% endfor %}
 
@@ -19,6 +20,10 @@ Every article below is a single page with a short description. Articles in the s
 
 - [Home]({{ consts.site }}/): who I am, where I worked and what I built
 - [Blog]({{ consts.site }}/blog): every article, newest first
+- [Series]({{ consts.site }}/series): every series, each with its parts in reading order
+{%- for series in collections.seriesPages %}
+- [{{ series.title }}]({{ consts.site }}{{ series.url }}): {{ series.description }}
+{%- endfor %}
 - [Archive]({{ consts.site }}/archive): all of my projects
 - [Resume]({{ consts.site }}/assets/files/resume.pdf): my resume as a PDF
 

@@ -190,6 +190,6 @@ In this guide, we covered how to transform Docker from a basic runtime into a st
 - Created **one folder per stack** under `/opt/stacks`.
 - Created **one shared network**, `proxy-nw`, for all stacks.
 
-Nothing is running yet, but everything is ready for it. In the next part we will deploy the first two services: [How to deploy your first self-hosted services](/blog/first-self-hosted-services/). For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
+Nothing is running yet, but everything is ready for it. In the next part we will deploy the first two services: [How to deploy your first self-hosted services](/blog/first-self-hosted-services/). For reference, you can check my project in the [personal-lab repository](https://github.com/KostaD02/personal-lab).
 
 Have fun!

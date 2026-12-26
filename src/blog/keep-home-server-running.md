@@ -194,6 +194,6 @@ In this guide, we covered how to move the server from a "desktop-first" energy-s
 - **System Layer**: systemd masking and the `logind` overrides create a "Never Sleep" policy, where the power button, the lid and inactivity are non-events.
 - **Network Layer**: Wi-Fi power management is off, so the server stays responsive and SSH does not time out.
 
-The server is now a reliable, 24/7 "Immortal" node. In the next part we will give it more space: [How to add storage that survives a reboot](/blog/home-server-storage/). For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
+The server is now a reliable, 24/7 "Immortal" node. In the next part we will give it more space: [How to add storage that survives a reboot](/blog/home-server-storage/). For reference, you can check my project in the [personal-lab repository](https://github.com/KostaD02/personal-lab).
 
 Have fun!

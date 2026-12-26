@@ -161,6 +161,6 @@ A few commands you will use all the time. Run them inside the folder of the stac
 
 In this guide, we covered how to deploy a service with Docker Compose. We have successfully deployed two services on our Arch Linux server: Homarr (dashboard) and MicroBin (pastebin). They are now reachable in the browser, but only from inside your network.
 
-You can add more services by following the same process. Check out my stacks [here](https://github.com/KostaD02/personal-lab/tree/main/stacks). In the next part we will make a service reachable from outside, without opening a single port: [How to expose a self-hosted service without opening a port](/blog/cloudflare-tunnel-home-server/).
+You can add more services by following the same process. Check out [my stacks in personal-lab](https://github.com/KostaD02/personal-lab/tree/main/stacks). In the next part we will make a service reachable from outside, without opening a single port: [How to expose a self-hosted service without opening a port](/blog/cloudflare-tunnel-home-server/).
 
 Have fun!

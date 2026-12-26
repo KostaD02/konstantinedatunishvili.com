@@ -356,6 +356,6 @@ To make life easier, here are some predefined scripts you can use in `package.js
 In this guide, we covered how to Dockerize an Nx monorepo with Angular and NestJS, build Docker images, and use Docker Compose for multi-container deployment.
 By following these steps, you can efficiently manage and deploy your applications in a containerized environment.
 
-You can check out a fully working Nx project with Angular, Nest, and Docker [here](https://github.com/KostaD02/monotor).
+You can check out [monotor](https://github.com/KostaD02/monotor), a fully working Nx project with Angular, Nest, and Docker.
 
 Have fun!

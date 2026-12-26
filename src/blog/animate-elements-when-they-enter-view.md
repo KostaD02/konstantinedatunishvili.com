@@ -222,7 +222,7 @@ Put it after the `@supports` block, so it wins over the animation.
 
 In this guide, we covered what `animation-timeline` is and how to use it.
 
-You can check a simple example hosted [here](https://kostad02.github.io/blog-examples/animate-elements-when-they-enter-view/simple/)
-and a slightly fancier one [here](https://kostad02.github.io/blog-examples/animate-elements-when-they-enter-view/)!
+You can check the [simple scroll-driven example](https://kostad02.github.io/blog-examples/animate-elements-when-they-enter-view/simple/)
+and a [slightly fancier scroll-driven example](https://kostad02.github.io/blog-examples/animate-elements-when-they-enter-view/)!
 
 Have fun!

@@ -175,6 +175,6 @@ In this guide, we covered how to make a self-hosted service reachable from outsi
 - **Application Layer**: each service is told its own public hostname and scheme, otherwise it hands out internal `http://` links that nobody outside can use.
 - **Access Layer**: Cloudflare Access gates the hostname before traffic reaches the host, and a published port is the one door it cannot guard.
 
-In the next part we will make sure a dead disk does not take our data with it: [How to back up a home server and test the restore](/blog/home-server-backups/). For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
+In the next part we will make sure a dead disk does not take our data with it: [How to back up a home server and test the restore](/blog/home-server-backups/). For reference, you can check my project in the [personal-lab repository](https://github.com/KostaD02/personal-lab).
 
 Have fun!

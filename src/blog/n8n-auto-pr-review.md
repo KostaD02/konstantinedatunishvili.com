@@ -291,6 +291,6 @@ In this guide, we covered how to set up a reviewer that reads every pull request
 - **Prompt Layer**: the rules of the review in a plain text file, with a verdict the runner can read.
 - **Safety Net**: a check every 15 minutes for anything the webhook missed.
 
-It is a tool. It makes sure that every pull request is read once before a person reads it, and it never has the last word. For reference, you can check my project [here](https://github.com/KostaD02/personal-lab).
+It is a tool. It makes sure that every pull request is read once before a person reads it, and it never has the last word. For reference, you can check my project in the [personal-lab repository](https://github.com/KostaD02/personal-lab).
 
 Have fun!
