@@ -1,5 +1,18 @@
 [
   {
+    "name": "Chillsaver",
+    "description": "Animated pixel-art screensaver for the terminal and the browser",
+    "year": 2027,
+    "made_at": null,
+    "url": {
+      "github": "https://github.com/KostaD02/chillsaver",
+      "npm": "https://www.npmjs.com/package/@kostad/chillsaver",
+      "live": "https://konstantinedatunishvili.com/chillsaver/"
+    },
+    "stacks": ["Rust", "WebAssembly", "WebGL"],
+    "show_in_noteworthy_projects": true
+  },
+  {
     "name": "FlipperLog",
     "description": "Structured logs from Arduino, Pi and more, viewed live on Flipper Zero",
     "year": 2026,
@@ -44,7 +57,7 @@
       "live": "https://marketplace.visualstudio.com/items?itemName=kostad02.biolume"
     },
     "stacks": ["VS Code", "Theme"],
-    "show_in_noteworthy_projects": true
+    "show_in_noteworthy_projects": false
   },
   {
     "name": "Brand",

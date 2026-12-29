@@ -43,6 +43,11 @@ module.exports = function (eleventyConfig) {
       "vendor/mermaid/chunks/mermaid.esm.min",
   });
 
+  // * The package is the built page, the whole folder is served as it is at /chillsaver/
+  eleventyConfig.addPassthroughCopy({
+    "node_modules/@kostad/chillsaver/dist": "chillsaver",
+  });
+
   // ! Every file that changes an output must be listed here, a missing one leaves readers on a stale copy for a year
   const ASSET_SOURCES = {
     ...Object.fromEntries(

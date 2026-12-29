@@ -57,6 +57,20 @@ function lastCommitDate(files) {
   return newest;
 }
 
+// * Release date of the installed version, from the newest entry of the changelog the package ships, "" when there is none
+function packageReleaseDate(name) {
+  try {
+    const changelog = fs.readFileSync(
+      path.join(REPO_DIR, "node_modules", name, "CHANGELOG.md"),
+      "utf-8",
+    );
+
+    return changelog.match(/^## .*\((\d{4}-\d{2}-\d{2})\)/m)?.[1] ?? "";
+  } catch {
+    return "";
+  }
+}
+
 // * Predefined static routes
 
 routesMap.set("/", {
@@ -94,6 +108,11 @@ routesMap.set("/archive", {
 routesMap.set("/qr-project", {
   priority: 0.7,
   lastMod: "2024-08-04",
+});
+
+routesMap.set("/chillsaver/", {
+  priority: 0.7,
+  lastMod: packageReleaseDate("@kostad/chillsaver"),
 });
 
 function fillArticlesRoutes() {

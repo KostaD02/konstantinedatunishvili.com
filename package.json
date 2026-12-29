@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@kostad/brand": "^1.10.0",
+    "@kostad/chillsaver": "^1.0.0",
     "mermaid": "12.3.0"
   }
 }
