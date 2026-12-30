@@ -188,7 +188,7 @@ docker-compose.yml
 However, the exact contents of `.dockerignore` may depend on your use case.
 For example, if you need access to certain build artifacts inside the container, you might need to adjust the ignored directories accordingly.
 
-### Bulding docker files
+### Building docker files
 
 To build Docker images, run the following commands:
 

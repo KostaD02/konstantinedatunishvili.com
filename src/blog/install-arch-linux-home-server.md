@@ -12,7 +12,7 @@ tags:
   - self-host
 ---
 
-A home server starts as a bare machine, with no operating system, no fixed address and no way in without a keyboard. In the [first part](/blog/what-is-self-hosting/) we covered what self-hosting is and what you need to start.
+A home server starts as a bare machine that you can only use with a keyboard and a monitor attached. In the [first part](/blog/what-is-self-hosting/) we covered what self-hosting is and what you need to start.
 Now the machine needs an operating system.
 
 In this article, you will learn how to install [Arch Linux](https://archlinux.org/) on a home server, give it a static IP address and reach it over [SSH](https://www.openssh.org/portable.html) from another computer.

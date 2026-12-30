@@ -37,7 +37,7 @@ Select as you like, but it's preferable to use these answers:
 | -------------------------------------------------- | ---------- | ---------------------- | -------------------------------------------------------------------------- |
 | Where would you like to create your workspace?     |            |                        | Up to you                                                                  |
 | Which stack do you want to use?                    | angular    | ✔                      | Can be different but in this article we will use angular                   |
-| Integrated monorepo, or standalone project?        | standalone | ✔                      | Can be done with different monorepos but it's differnet approach           |
+| Integrated monorepo, or standalone project?        | standalone | ✔                      | Can be done with different monorepos but it's a different approach         |
 | Which bundler would you like to use?               | esbuild    |                        | Up to you                                                                  |
 | Do you want to enable Server-Side Rendering (SSR)? | No         | ✔                      | Can be done with SSR but to keep simple we will not use it in this article |
 | Which unit test runner would you like to use?      | jest       |                        | if you don't want choose `None`                                            |
