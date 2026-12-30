@@ -12,7 +12,7 @@ tags:
   - self-host
 ---
 
-In the [previous part](/blog/install-arch-linux-home-server/) we installed Arch Linux and connected to the server over SSH. The problem is that a fresh install still behaves like a desktop. It goes to sleep when nobody touches it, it stays off after a power cut and it saves power on the network card.
+A home server is only useful while it is on, and a fresh Linux install does not stay on by itself. In the [previous part](/blog/install-arch-linux-home-server/) we installed Arch Linux and connected to the server over SSH. The problem is that a fresh install still behaves like a desktop. It goes to sleep when nobody touches it, it stays off after a power cut and it saves power on the network card.
 
 In this article, you will learn how to configure the BIOS, the kernel and [systemd](https://systemd.io/) so the server stays online 24/7 and comes back by itself after a power outage.
 
@@ -187,7 +187,7 @@ The last thing to test is the power recovery. Shut the server down with `sudo po
 
 ## Summary
 
-In this guide, we covered how to move the server from a "desktop-first" energy-saving configuration to a "server-first" mode that never stops. We have:
+The server has moved from a "desktop-first" energy-saving configuration to a "server-first" mode that never stops. We have:
 
 - **Hardware Layer**: BIOS settings make the server resume immediately when the power comes back, without human intervention.
 - **Kernel Layer**: GRUB parameters stop the PCIe bus from entering low-power states that disrupt remote access.

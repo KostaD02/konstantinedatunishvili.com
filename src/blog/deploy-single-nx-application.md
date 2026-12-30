@@ -27,7 +27,7 @@ deploy the application to Firebase and set up [PR previews](https://docs.github.
 
 Create a new Nx workspace using the following command:
 
-```
+```bash
 npx create-nx-workspace
 ```
 
@@ -46,7 +46,7 @@ Select as you like, but it's preferable to use these answers:
 
 After selecting the answers, the output should be similar to this:
 
-```
+```text
 NX Let's create a new workspace [https://nx.dev/getting-started/intro]
 
 √ Where would you like to create your workspace? · myorg
@@ -88,13 +88,13 @@ Open `package.json` and add new build script:
 
 Then run command:
 
-```
+```bash
 npm run build
 ```
 
 After successfully running the command, you should see the `dist` folder created, similar to this:
 
-```
+```text
 └───myorg
     │   3rdpartylicenses.txt
     │
@@ -129,19 +129,19 @@ Deploying to Firebase can be done with a few commands.
 
 First, let's install the [Firebase CLI](https://firebase.google.com/docs/cli):
 
-```
+```bash
 npm install -g firebase-tools
 ```
 
 After that, you need to authorize Firebase:
 
-```
+```bash
 firebase login
 ```
 
 After the authorization process, we can start the application's initialization.
 
-```
+```bash
 firebase init
 ```
 
@@ -164,7 +164,7 @@ Select as you like, but it's preferable to use these answers:
 
 If you plan to deploy to GitHub, first add the following files to your `.gitignore`:
 
-```
+```text
 # Firebase
 
 .firebase
@@ -178,13 +178,13 @@ However, if you choose not to use GitHub Actions, you will need to deploy manual
 
 To deploy manually, run the following commands:
 
-```
+```bash
 npm run build && firebase deploy
 ```
 
 If everything went fine you should see following output:
 
-```
+```text
 === Deploying to 'test-myorg-deploy'...
 
 i  deploying hosting
@@ -204,8 +204,7 @@ Hosting URL: **some link**
 
 ## Summary
 
-In this guide, we covered how to deploy an Nx Angular application to Firebase.
-By following these steps, you can easily deploy any app to Firebase with seamless GitHub Actions integration.
+Your app now deploys to Firebase Hosting on every merge, and every pull request gets its own preview. Open your next pull request and check the preview link before you merge it.
 
 For reference, you can check my project in the [Nx and Firebase Hosting example repository](https://github.com/KostaD02/angular-nx-firebase-hosting-example).
 

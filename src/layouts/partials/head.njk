@@ -1,7 +1,9 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  {%- set pageTitle = metaTitle | default(title + " | Konstantine Datunishvili" if title else "Konstantine Datunishvili") -%}
+  {%- set brandedTitle = title + " | Konstantine Datunishvili" if title else "Konstantine Datunishvili" -%}
+  {# * Google cuts titles at about 60 characters, so a long one drops the name, og:site_name still carries it #}
+  {%- set pageTitle = metaTitle | default(brandedTitle if brandedTitle | length <= 60 else title) -%}
   {%- set socialTitle = metaTitle | default(title | default("Konstantine Datunishvili - Portfolio")) -%}
   {%- set pageDescription = description | default("Konstantine Datunishvili is a Senior Front-End Developer building Angular and Nx applications, with a blog about modern web development.") -%}
   {%- set ogImage = image | default("/assets/images/og-default.png", true) -%}

@@ -12,7 +12,7 @@ tags:
   - self-host
 ---
 
-In the [previous part](/blog/cloudflare-tunnel-home-server/) we opened a service to the internet. Now it is time to protect the data behind it.
+A disk can die on any day, and everything on it goes with it. In the [previous part](/blog/cloudflare-tunnel-home-server/) we opened a service to the internet. Now it is time to protect the data behind it.
 
 In this article, you will learn how to implement a backup strategy that is **verified by restore**, not by exit code. It combines **engine-level database dumps**, **SQLite online snapshots** and **hardlinked rsync sets** on a **separate physical disk**, scheduled by **systemd**. Every run either produces a complete set and promotes it to `latest`, or moves itself aside as `FAILED_*` so a half backup can never be mistaken for a real one.
 
@@ -320,7 +320,7 @@ sudo cat /var/backups/server/latest/_pacman-explicit.txt | sudo pacman -S --need
 
 ## Summary
 
-In this guide, we covered how to replace a backup that **claimed** success with one that **proves** it. We have:
+The backup does not **claim** success anymore, it **proves** it. We have:
 
 - **Data Layer**: databases are dumped through their own engines and SQLite files are snapshotted online, so every copy is restorable, not just present.
 - **Storage Layer**: sets live on a different physical disk, hardlinked against each other, so eight generations cost about one full copy.

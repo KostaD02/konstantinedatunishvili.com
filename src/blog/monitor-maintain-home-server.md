@@ -12,7 +12,7 @@ tags:
   - self-host
 ---
 
-In the [previous part](/blog/home-server-backups/) we made sure our data survives a dead disk. We built an "Immortal" node in the [third part](/blog/keep-home-server-running/), but immortal does not mean healthy. The server now runs on its own, so you can easily forget about it until something breaks.
+A home server rarely breaks loudly: a container stops, a backup fails or the disk fills up, and nobody notices. In the [previous part](/blog/home-server-backups/) we made sure our data survives a dead disk. We built an "Immortal" node in the [third part](/blog/keep-home-server-running/), but immortal does not mean healthy. The server now runs on its own, so you can easily forget about it until something breaks.
 
 In this article, you will learn how to see what the server is doing (observability) and how to keep it healthy over time (maintainability).
 
@@ -356,7 +356,7 @@ This is everything that runs on my server, and most of it runs without me:
 
 ## Summary
 
-In this guide, we covered how to see what the server is doing and how to keep it healthy. We have:
+You can now see what the server is doing and keep it healthy. We have:
 
 - **Host Layer**: Glances shows the CPU, memory, disks and network of the whole machine on one page, behind a password.
 - **Container Layer**: healthchecks tell a working container from one that is only running, and the logs explain why.

@@ -97,6 +97,6 @@ Self-hosting is a good fit if you like to know how things work and you do not mi
 
 ## Summary
 
-In this guide, we covered what self-hosting is, what you gain from it, what it costs and what you need to start. In the next part we will install the operating system: [How to install Arch Linux for a home server](/blog/install-arch-linux-home-server/). For reference, you can check my project in the [personal-lab repository](https://github.com/KostaD02/personal-lab).
+Now you know what self-hosting is, what you gain from it, what it costs and what you need to start. In the next part we will install the operating system: [How to install Arch Linux for a home server](/blog/install-arch-linux-home-server/). For reference, you can check my project in the [personal-lab repository](https://github.com/KostaD02/personal-lab).
 
 Have fun!

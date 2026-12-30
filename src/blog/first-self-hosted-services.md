@@ -12,7 +12,7 @@ tags:
   - self-host
 ---
 
-With the Docker engine optimized and the directory structure ready from the [previous part](/blog/docker-home-server-setup/), we will deploy our first two services. [Homarr](https://homarr.dev/) (dashboard) will serve as our central command center, and [MicroBin](https://microbin.eu/) will provide a self-hosted "pastebin" for quick data sharing.
+Docker is ready, but the server does not do anything useful until something runs on it. With the Docker engine optimized and the directory structure ready from the [previous part](/blog/docker-home-server-setup/), we will deploy our first two services. [Homarr](https://homarr.dev/) (dashboard) will serve as our central command center, and [MicroBin](https://microbin.eu/) will provide a self-hosted "pastebin" for quick data sharing.
 
 In this article, you will learn how to deploy a service with [Docker Compose](https://docs.docker.com/compose/), step by step, and how to repeat the same process for anything else you want to host.
 
@@ -159,7 +159,7 @@ A few commands you will use all the time. Run them inside the folder of the stac
 
 ## Summary
 
-In this guide, we covered how to deploy a service with Docker Compose. We have successfully deployed two services on our Arch Linux server: Homarr (dashboard) and MicroBin (pastebin). They are now reachable in the browser, but only from inside your network.
+Homarr (dashboard) and MicroBin (pastebin) now run on our Arch Linux server, deployed with steps you can repeat for any other service. They are reachable in the browser, but only from inside your network.
 
 You can add more services by following the same process. Check out [my stacks in personal-lab](https://github.com/KostaD02/personal-lab/tree/main/stacks). In the next part we will make a service reachable from outside, without opening a single port: [How to expose a self-hosted service without opening a port](/blog/cloudflare-tunnel-home-server/).
 

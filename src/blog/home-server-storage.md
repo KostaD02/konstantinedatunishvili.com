@@ -12,7 +12,7 @@ tags:
   - self-host
 ---
 
-In the [previous part](/blog/keep-home-server-running/) we made sure the server stays online 24/7. Now it needs space. The system lives on the SSD, but Docker volumes, backups and media need a drive of their own.
+A second drive is no use until Linux mounts it in the same place after every reboot. In the [previous part](/blog/keep-home-server-running/) we made sure the server stays online 24/7. Now it needs space. The system lives on the SSD, but Docker volumes, backups and media need a drive of their own.
 
 In this article, you will learn how to partition, format and mount a second drive at `/mnt/data`, so it is there again after every reboot.
 
@@ -84,7 +84,7 @@ sudo vim /etc/fstab
 
 Add the following lines to the end of the file, replacing the UUID with your own:
 
-```
+```text
 # /dev/sdb1
 UUID=<YOUR_UUID> /mnt/data ext4 defaults,noatime,nofail 0 2
 ```
@@ -141,7 +141,7 @@ No output means it worked. As a final check, reboot the server and run `df -h | 
 
 ## Summary
 
-In this guide, we covered how to turn a blank second drive into permanent storage for the server. We have:
+The blank second drive is now permanent storage for the server. We have:
 
 - Created a **GPT** partition table and an **ext4** filesystem.
 - Mounted the drive by **UUID** in `/etc/fstab`, with `nofail` so a missing drive never blocks the boot.

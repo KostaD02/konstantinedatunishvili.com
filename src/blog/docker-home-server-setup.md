@@ -12,7 +12,7 @@ tags:
   - self-host
 ---
 
-Now that the OS is breathing and the storage is mounted, it is time to set up the core of this setup: [Docker](https://www.docker.com/). Containerizing services ensures that configuration remains isolated and the host system stays clean.
+Out of the box, Docker keeps its data on the system drive and lets container logs grow until the disk is full. Now that the OS is breathing and the storage is mounted, it is time to set up the core of this setup: [Docker](https://www.docker.com/). Containerizing services ensures that configuration remains isolated and the host system stays clean.
 
 We already installed Docker in the [second part](/blog/install-arch-linux-home-server/), and in the [previous part](/blog/home-server-storage/) we mounted the data drive. In this article, you will learn how to make Docker use that drive, how to prevent logs from consuming the entire root partition, and how to lay out the folders and the network that every later stack will use.
 
@@ -128,7 +128,7 @@ sudo chown $USER:$USER /opt/stacks
 
 Every service gets its own folder, grouped by category:
 
-```
+```text
 /opt/stacks/
 ├── dashboard/
 │   └── homarr/
@@ -183,7 +183,7 @@ docker network ls
 
 ## Summary
 
-In this guide, we covered how to transform Docker from a basic runtime into a structured environment. We have:
+Docker is now a structured environment instead of a basic runtime. We have:
 
 - Moved Docker's data to the **data drive** and made Docker wait for it.
 - Capped the logs at **30 MB per container**.

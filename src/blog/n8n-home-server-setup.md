@@ -12,7 +12,7 @@ tags:
   - self-host
 ---
 
-In the [previous part](/blog/docker-compose-env-file/) we moved our secrets into `.env` files. The server is now backed up, monitored and tidy, and so far it has mostly been waiting for us. It is time to put it to work.
+Checking a backup, reacting to a webhook or sending a message when something breaks are small jobs, but something has to run them. In the [previous part](/blog/docker-compose-env-file/) we moved our secrets into `.env` files. The server is now backed up, monitored and tidy, and so far it has mostly been waiting for us. It is time to put it to work.
 
 In this article, you will learn how to self-host [n8n](https://n8n.io/), a workflow automation tool, how to let it run commands on the server and how to open it to the internet without leaving the door open.
 
@@ -210,7 +210,7 @@ That is the point, it lets our workflows manage the server itself. It also raise
 
 ## Summary
 
-In this guide, we covered how to self-host n8n and open it safely. We have:
+n8n now runs on your server and is open to the internet, without leaving the door open. We have:
 
 - **Image Layer**: the official image plus the Docker client, in a group that matches the `docker` group of our server.
 - **Data Layer**: workflows and credentials in `/mnt/data/appdata/n8n`, where the backup from the [eighth part](/blog/home-server-backups/) already finds them.

@@ -12,13 +12,13 @@ tags:
   - self-host
 ---
 
-In the [previous part](/blog/n8n-home-server-setup/) we self-hosted n8n. Now it is time to give it a real job. Every pull request deserves a second pair of eyes, and at 3 AM mine are closed.
+A pull request can wait hours for its first review, even when its problems are obvious. In the [previous part](/blog/n8n-home-server-setup/) we self-hosted n8n. Now it is time to give it a real job. Every pull request deserves a second pair of eyes, and at 3 AM mine are closed.
 
 In this article, you will learn how to connect a GitHub webhook to n8n, how n8n starts [Claude Code](https://code.claude.com/docs/en/overview) inside a container and how that turns into a first review on the pull request, with inline comments, before a person looks at it.
 
 > **TL;DR**: GitHub sends a pull request event to an n8n webhook. n8n checks a table to see if that repository is switched on and starts a runner inside the Claude container with `docker exec -d`. The runner calls `claude -p` with a review prompt, and Claude posts its findings with `gh`. Every 15 minutes n8n also looks for pull requests that were missed. **A person still does the real review**.
 
-> **Keep in mind**: this is the approach I use. The files are in my repository, [scripts/autodev](https://github.com/KostaD02/personal-lab/tree/main/scripts/autodev). They are the review part of what runs on my server, with my names replaced by placeholders like `YOUR_LOGIN`. GitHub Actions can run a reviewer too, the important part is understanding the pieces. I edit files with `vim` in this article. If you do not know `vim`, replace it with `nano` in the commands, it is the easiest way. In `nano`, press `Ctrl + O` to save and `Ctrl + X` to exit.
+> **Keep in mind**: this is the approach I use. The files are in my repository, [scripts/autodev](https://github.com/KostaD02/personal-lab/tree/main/scripts/autodev). They are what runs on my server, with my names replaced by placeholders like `YOUR_LOGIN`. GitHub Actions can run a reviewer too, the important part is understanding the pieces. I edit files with `vim` in this article. If you do not know `vim`, replace it with `nano` in the commands, it is the easiest way. In `nano`, press `Ctrl + O` to save and `Ctrl + X` to exit.
 
 ## A tool, not a reviewer
 
@@ -84,16 +84,16 @@ The first one is the switch. One row per repository:
 
 The second one is the memory of the runner. Leave it empty, the runner fills it:
 
-| Columns in `jobs`                                                      | Type   |
-| ---------------------------------------------------------------------- | ------ |
-| `repo`, `kind`, `status`, `seen`, `session`, `note`, `nonce`, `posted` | String |
-| `pr`, `rounds`, `pid`                                                  | Number |
+| Columns in `jobs`                                                                | Type   |
+| -------------------------------------------------------------------------------- | ------ |
+| `repo`, `kind`, `status`, `seen`, `session`, `note`, `nonce`, `posted`, `branch` | String |
+| `pr`, `issue`, `rounds`, `pid`                                                   | Number |
 
 Open each table and copy its ID, it is the last part of the address in your browser. Then create an API key in **Settings > n8n API**. The runner uses it to read and write these two tables.
 
 ## The runner
 
-The runner is a script of about 160 lines, so I will not paste it here. It lives in my repository: [job.js](https://github.com/KostaD02/personal-lab/blob/main/scripts/autodev/job.js). It is the review part of the file that runs on my server. Mine does more than reviews, it can also turn an issue into a pull request and answer review comments. That is a story for the next part.
+The runner is one long script, so I will not paste it here. It lives in my repository: [job.js](https://github.com/KostaD02/personal-lab/blob/main/scripts/autodev/job.js). It does more than reviews, it can also turn an issue into a pull request and answer review comments. That is the story of the [next part](/blog/n8n-issue-to-pull-request/). Here we only use `review`.
 
 ### Get the files
 
@@ -157,7 +157,7 @@ Everything else you can tune is at the top of `job.js`. You can open it in the w
 | `TOKENS`  | `your_login`, `your_org` | The owner of a repository, in lowercase, and the variable that holds the token for it |
 | `MODEL`   | `claude-opus-5-5`        | The model that reviews                                                                |
 | `EFFORT`  | `high`                   | How hard it thinks                                                                    |
-| `TIMEOUT` | `1800`                   | Seconds before a review is stopped                                                    |
+| `TIMEOUT` | `review: 1800`           | Seconds before a review is stopped                                                    |
 | `WORK`    | `/home/node/work`        | Where the logs go                                                                     |
 
 The tokens and the API key are secrets, so they go to the `.env` of the Claude stack, as we learned in the [tenth part](/blog/docker-compose-env-file/):
@@ -205,7 +205,7 @@ The prompt and the skill mention `YOUR_ORG/YOUR_REPO` in a few rules about a rep
 
 Now the n8n side. Import my workflow: create a new workflow, open the menu in the top right corner, select **Import from URL** and paste this address:
 
-```
+```text
 https://raw.githubusercontent.com/KostaD02/personal-lab/main/scripts/autodev/pr-review.workflow.json
 ```
 
@@ -283,7 +283,7 @@ To turn the reviewer off for a repository, set `review` to `false` in its row. N
 
 ## Summary
 
-In this guide, we covered how to set up a reviewer that reads every pull request first. We have:
+Every pull request in a switched-on repository now gets a first review a few minutes after the push. We have:
 
 - **Trigger Layer**: a GitHub webhook that reaches n8n through the tunnel, on a path only GitHub knows.
 - **Switch Layer**: one table row per repository, so a review is turned on and off without touching the workflow.
@@ -291,6 +291,6 @@ In this guide, we covered how to set up a reviewer that reads every pull request
 - **Prompt Layer**: the rules of the review in a plain text file, with a verdict the runner can read.
 - **Safety Net**: a check every 15 minutes for anything the webhook missed.
 
-It is a tool. It makes sure that every pull request is read once before a person reads it, and it never has the last word. For reference, you can check my project in the [personal-lab repository](https://github.com/KostaD02/personal-lab).
+It is a tool. It makes sure that every pull request is read once before a person reads it, and it never has the last word. In the next part the same runner learns to write the pull request too: [How to turn GitHub issues into pull requests with n8n](/blog/n8n-issue-to-pull-request/). For reference, you can check my project in the [personal-lab repository](https://github.com/KostaD02/personal-lab).
 
 Have fun!

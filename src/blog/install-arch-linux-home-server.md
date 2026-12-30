@@ -12,7 +12,7 @@ tags:
   - self-host
 ---
 
-In the [first part](/blog/what-is-self-hosting/) we covered what self-hosting is and what you need to start.
+A home server starts as a bare machine, with no operating system, no fixed address and no way in without a keyboard. In the [first part](/blog/what-is-self-hosting/) we covered what self-hosting is and what you need to start.
 Now the machine needs an operating system.
 
 In this article, you will learn how to install [Arch Linux](https://archlinux.org/) on a home server, give it a static IP address and reach it over [SSH](https://www.openssh.org/portable.html) from another computer.
@@ -98,7 +98,7 @@ ping -c 3 google.com
 
 You should see the following output:
 
-```
+```text
 64 bytes from XXX.XXX.XXX.XXX: icmp_seq=1 ttl=56 time=X ms
 64 bytes from XXX.XXX.XXX.XXX: icmp_seq=2 ttl=56 time=X ms
 64 bytes from XXX.XXX.XXX.XXX: icmp_seq=3 ttl=56 time=X ms
@@ -303,7 +303,7 @@ ssh <username>@192.168.1.22
 
 Since it's the first time you connect, you will see a message like this:
 
-```
+```text
 The authenticity of host '192.168.1.22' can't be established.
 ED25519 key fingerprint is SHA256:XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
@@ -313,7 +313,7 @@ Type `yes` and press `Enter`, then enter your password. After a successful login
 
 ## Summary
 
-In this guide, we covered how to turn a bare-metal machine into a working Arch Linux server. We have:
+The bare-metal machine is now a working Arch Linux server. We have:
 
 - Installed a clean system on **Btrfs** with `archinstall`.
 - Given the server a **static IP address**, so it is always found in the same place.

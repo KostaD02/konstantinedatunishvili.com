@@ -12,7 +12,7 @@ tags:
   - self-host
 ---
 
-In the [previous part](/blog/first-self-hosted-services/) we deployed Homarr and MicroBin. Our stacks are running, but they only answer on the LAN. Now it is time to open one of them to the internet. We are going to do it **without forwarding a single port** on your router.
+Forwarding a port on your router puts a home service, and your home IP address, on the open internet. In the [previous part](/blog/first-self-hosted-services/) we deployed Homarr and MicroBin. Our stacks are running, but they only answer on the LAN. Now it is time to open one of them to the internet. We are going to do it **without forwarding a single port** on your router.
 
 In this article, you will learn what a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) is, how to run it as one more stack, how to publish a service on your own domain and how to put a login in front of it.
 
@@ -168,7 +168,7 @@ Open the hostname again. This time Cloudflare asks who you are before MicroBin g
 
 ## Summary
 
-In this guide, we covered how to make a self-hosted service reachable from outside. We replaced port forwarding, certificates and dynamic DNS with one outbound connection and a list of routes. We have:
+Your service is now reachable from outside, on your own domain, without an open port. We replaced port forwarding, certificates and dynamic DNS with one outbound connection and a list of routes. We have:
 
 - **Transport Layer**: `cloudflared` dials out and holds the connection, so nothing on the server listens for inbound traffic and CGNAT stops being a problem.
 - **Routing Layer**: routes map a hostname to a container name on `proxy-nw`, so services never need a published port to be reachable.

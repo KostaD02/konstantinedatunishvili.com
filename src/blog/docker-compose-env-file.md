@@ -12,7 +12,7 @@ tags:
   - self-host
 ---
 
-In the [previous part](/blog/monitor-maintain-home-server/) we learned how to watch the server and keep it healthy. Before we deploy bigger apps, there is one thing to clean up. The Homarr key from the [sixth part](/blog/first-self-hosted-services/) and the tunnel token from the [seventh part](/blog/cloudflare-tunnel-home-server/) are written right inside our `docker-compose.yml` files.
+A `docker-compose.yml` with a password inside it is one `git push` away from being public. In the [previous part](/blog/monitor-maintain-home-server/) we learned how to watch the server and keep it healthy. Before we deploy bigger apps, there is one thing to clean up. The Homarr key from the [sixth part](/blog/first-self-hosted-services/) and the tunnel token from the [seventh part](/blog/cloudflare-tunnel-home-server/) are written right inside our `docker-compose.yml` files.
 
 In this article, you will learn what a `.env` file is, how [Docker Compose](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) reads it and how to move your secrets and other personal values out of the Compose files.
 
@@ -137,7 +137,7 @@ Some official Compose files use `env_file`, the one from Immich is an example. I
 
 Delete a line from `.env`, or make a typo in a name, and Compose does not stop. It prints a warning and uses an empty value:
 
-```
+```text
 WARN[0000] The "SECRET_ENCRYPTION_KEY" variable is not set. Defaulting to a blank string.
 ```
 
@@ -158,7 +158,7 @@ environment:
 
 Now a missing key stops everything before a container is created:
 
-```
+```text
 required variable SECRET_ENCRYPTION_KEY is missing a value: set it in .env
 ```
 
@@ -223,7 +223,7 @@ Without the quotes Compose reads `$word` as one more variable, finds nothing and
 
 If you keep your stacks in a git repository, the `.env` files must stay out of it. One line in `.gitignore` covers every folder:
 
-```
+```text
 .env
 ```
 
@@ -254,7 +254,7 @@ A `.env` file separates your values, it does not hide them:
 
 ## Summary
 
-In this guide, we covered how to move secrets and personal values out of the Compose files. We have:
+Your secrets and personal values now live in `.env` files, not in the Compose files. We have:
 
 - **One Place**: the secrets and personal values of a stack are in its `.env`, and `docker-compose.yml` only has `${NAME}`.
 - **Loud Failures**: `${NAME:?set it in .env}` stops Compose when a secret is missing, so a container never starts with an empty one.

@@ -22,7 +22,7 @@ In this article, you will learn how to dockerize an Nx monorepo with any applica
 Inside an Nx monorepo, you will have an apps folder containing applications and a libs folder where all libraries are stored.
 To build every application and library, simply run the following command:
 
-```
+```bash
 nx run-many --target=build --all
 ```
 
@@ -57,7 +57,7 @@ In my case, the Nest configuration is set to default, and the Angular configurat
 
 Output will be similar to this:
 
-```
+```text
 dist
 ├───apps
 │   ├───client
@@ -94,7 +94,7 @@ A `Dockerfile` should always follow this format. You can specify the build conte
 
 For example, These are valid Dockerfile names:
 
-```
+```text
 Dockerfile
 Dockerfile.server
 ```
@@ -172,7 +172,7 @@ Just like `.gitignore`, the `.dockerignore` file helps exclude unnecessary files
 
 Create a `.dockerignore` file at the root of your project and add the following:
 
-```
+```text
 node_modules
 npm-debug.log
 .nx/
@@ -192,7 +192,7 @@ For example, if you need access to certain build artifacts inside the container,
 
 To build Docker images, run the following commands:
 
-```
+```bash
 docker build -f Dockerfile.client -t kostad02/monotor-client:latest .
 docker build -f Dockerfile.server -t kostad02/monotor-server:latest .
 ```
@@ -212,14 +212,14 @@ Create an account on [Docker Hub](https://hub.docker.com/) and set up a reposito
 
 Next, rebuild the Docker images:
 
-```
+```bash
 docker build -f Dockerfile.client -t kostad02/monotor-client:latest .
 docker build -f Dockerfile.server -t kostad02/monotor-server:latest .
 ```
 
 To publish the images, use the following commands:
 
-```
+```bash
 docker push kostad02/monotor-client:latest
 docker push kostad02/monotor-server:latest
 ```
@@ -329,7 +329,7 @@ networks:
 
 To run Docker Compose, use the following command:
 
-```
+```bash
 docker compose up -d
 ```
 
@@ -353,8 +353,7 @@ To make life easier, here are some predefined scripts you can use in `package.js
 
 ## Summary
 
-In this guide, we covered how to Dockerize an Nx monorepo with Angular and NestJS, build Docker images, and use Docker Compose for multi-container deployment.
-By following these steps, you can efficiently manage and deploy your applications in a containerized environment.
+Your apps are now built outside Docker and run from small images with Docker Compose. Add the next app of your monorepo the same way: build it, copy its output into an image and give it a service in `docker-compose.yml`.
 
 You can check out [monotor](https://github.com/KostaD02/monotor), a fully working Nx project with Angular, Nest, and Docker.
 

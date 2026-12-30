@@ -15,16 +15,24 @@ const GIT_OPTIONS = {
 
 const routesMap = new Map();
 
-// ! A shallow clone dates every file to HEAD, so lastmod is dropped rather than stamped with the deploy date
+// ! A shallow clone dates every file to HEAD, so it is deepened first and lastmod is dropped if that fails
 const hasFullHistory = (() => {
+  const isShallow = () =>
+    execFileSync(
+      "git",
+      ["rev-parse", "--is-shallow-repository"],
+      GIT_OPTIONS,
+    ).trim() !== "false";
+
   try {
-    return (
-      execFileSync(
-        "git",
-        ["rev-parse", "--is-shallow-repository"],
-        GIT_OPTIONS,
-      ).trim() === "false"
-    );
+    if (isShallow()) {
+      execFileSync("git", ["fetch", "--unshallow", "--quiet"], {
+        ...GIT_OPTIONS,
+        timeout: 60000,
+      });
+    }
+
+    return !isShallow();
   } catch {
     return false;
   }

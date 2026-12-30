@@ -5,6 +5,7 @@ description: "Animate elements as they scroll into view with pure CSS: animation
 image: "/assets/images/css-animation-timeline.png"
 imageAlt: CSS animation timeline view illustration
 date: 2026-01-02
+updated: 2026-12-26
 chips: ["CSS", "Animations", "Web"]
 tags:
   - post
@@ -54,7 +55,7 @@ By default:
 
 You can think of it like this:
 
-```
+```text
 element enters viewport  → animation: 0%
 element fully visible    → animation: 50%
 element leaves viewport  → animation: 100%
@@ -220,7 +221,7 @@ Put it after the `@supports` block, so it wins over the animation.
 
 ## Summary
 
-In this guide, we covered what `animation-timeline` is and how to use it.
+Pick one element on your page that fades in with JavaScript today, and try `animation-timeline: view()` on it instead, inside the `@supports` fallback.
 
 You can check the [simple scroll-driven example](https://kostad02.github.io/blog-examples/animate-elements-when-they-enter-view/simple/)
 and a [slightly fancier scroll-driven example](https://kostad02.github.io/blog-examples/animate-elements-when-they-enter-view/)!
