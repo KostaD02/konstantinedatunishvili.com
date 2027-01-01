@@ -1,5 +1,16 @@
 [
   {
+    "name": "Chatjar",
+    "description": "Self-hosted live chat with guest access, channels, bots and webhooks",
+    "year": 2027,
+    "made_at": null,
+    "url": {
+      "github": "https://github.com/KostaD02/chatjar"
+    },
+    "stacks": ["Nx", "Angular", "NestJS", "MongoDB", "Redis", "ws", "Docker"],
+    "show_in_noteworthy_projects": true
+  },
+  {
     "name": "Chillsaver",
     "description": "Animated pixel-art screensaver for the terminal and the browser",
     "year": 2027,
@@ -22,7 +33,7 @@
       "live": "https://lab.flipper.net/apps/flipperlog"
     },
     "stacks": ["C", "Flipper Zero", "Arduino"],
-    "show_in_noteworthy_projects": true
+    "show_in_noteworthy_projects": false
   },
   {
     "name": "QuickInspect",
